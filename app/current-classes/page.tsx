@@ -21,15 +21,6 @@ const representedSchools = [
 // Easy-to-edit schedule configuration
 const activeGroupLabs = [
     {
-        name: "AMC 10",
-        track: "Competitive Logic & Strategy",
-        grades: "Grades 8–10",
-        duration: "90 Min / Week",
-        schedule: "Saturdays, 3:00 PM",
-        status: "Open / Enrolling",
-        description: "Advanced algebraic identities, number theory, counting & probability, and synthetic geometry for AMC 10 & AIME qualification.",
-    },
-    {
         name: "AMC 8",
         track: "Competitive Logic Fast-Track",
         grades: "Grades 5–8",
@@ -91,7 +82,7 @@ const privateMentorshipRoster = [
         grades: "Grade 10",
         school: "Westwood High",
         track: "1:1 Private Research Track",
-        schedule: "Sundays, 10:00 AM",
+        schedule: "Thursdays, 7:00 PM",
         duration: "90 Min / Week",
         focus: "Foerster Precalculus · Trigonometric Identities, Vectors & Analytical Modeling",
     },
@@ -133,15 +124,6 @@ const weeklyCalendar = [
         dayShort: "SUN",
         dayFull: "Sunday",
         sessions: [
-            {
-                startHour: 10,
-                startMin: 0,
-                durationMin: 90,
-                time: "10:00 – 11:30 AM",
-                title: "Precalculus",
-                type: "private" as const,
-                meta: "1:1 · G10 · Westwood HS",
-            },
             {
                 startHour: 19,
                 startMin: 30,
@@ -228,7 +210,17 @@ const weeklyCalendar = [
     {
         dayShort: "THU",
         dayFull: "Thursday",
-        sessions: [],
+        sessions: [
+            {
+                startHour: 19,
+                startMin: 0,
+                durationMin: 90,
+                time: "7:00 – 8:30 PM",
+                title: "Precalculus",
+                type: "private" as const,
+                meta: "1:1 · G10 · Westwood HS",
+            },
+        ],
     },
     {
         dayShort: "FRI",
@@ -249,15 +241,6 @@ const weeklyCalendar = [
         dayShort: "SAT",
         dayFull: "Saturday",
         sessions: [
-            {
-                startHour: 15,
-                startMin: 0,
-                durationMin: 90,
-                time: "3:00 – 4:30 PM",
-                title: "AMC 10",
-                type: "group" as const,
-                meta: "Group Lab · Grades 8–10",
-            },
             {
                 startHour: 19,
                 startMin: 30,

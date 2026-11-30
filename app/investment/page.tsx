@@ -1,8 +1,13 @@
-import { metadata } from '../layout';
+import type { Metadata } from 'next';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { MoveRight, ShieldCheck, Check, Info, Users, Calendar, UserCheck } from 'lucide-react';
+import { MoveRight, Check, Info, Users, UserCheck } from 'lucide-react';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+    title: "Tuition Investment | PrismMath Academy",
+    description: "Transparent tuition pricing for small-group Logic Lab cohorts and 1-on-1 PhD mentorship at PrismMath Academy in Northwest Austin.",
+};
 
 export default function InvestmentPage() {
     return (
@@ -87,7 +92,7 @@ export default function InvestmentPage() {
 
             {/* Pricing Section */}
             <section className="py-24 px-6 relative">
-                <div className="container mx-auto max-w-5xl">
+                <div className="container mx-auto max-w-6xl">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4">Tuition Investment</h2>
                         <p className="text-slate-600 max-w-2xl mx-auto">
@@ -99,7 +104,7 @@ export default function InvestmentPage() {
                     <div className="max-w-3xl mx-auto bg-blue-50/50 border border-blue-100 rounded-2xl p-6 md:p-8 mb-16 shadow-sm text-center">
                         <h3 className="text-xl font-bold text-blue-900 mb-3">Defining &apos;The Track&apos;</h3>
                         <p className="text-slate-700 leading-relaxed text-sm md:text-base">
-                            A <strong className="text-slate-900">Track</strong> consists of four weekly Logic Lab sessions per month: a high-impact <strong className="text-slate-900">75-minute format</strong> for Elementary &amp; Middle School tracks and a deep-dive <strong className="text-slate-900">90-minute format</strong> for High School &amp; AMC 10/12+ tracks. Families may choose between <strong className="text-slate-900">Small-Group Cohorts (3–6 students)</strong> for collaborative peer synergy or <strong className="text-slate-900">1-on-1 Private Mentorship</strong> for a fully customized pace and syllabus.
+                            A <strong className="text-slate-900">Track</strong> consists of four weekly Logic Lab sessions per month—a high-impact <strong className="text-slate-900">75-minute format</strong> for Elementary &amp; Middle School tracks and a deep-dive <strong className="text-slate-900">90-minute format</strong> for High School &amp; AMC 10/12+ tracks—plus a <strong className="text-slate-900">twice-weekly 60-minute 1-on-1 intensive option</strong> (8 sessions/mo) for high-frequency GPA support. Families may choose between <strong className="text-slate-900">Small-Group Cohorts (3–6 students)</strong> for collaborative peer synergy or <strong className="text-slate-900">1-on-1 Private Mentorship</strong> for a fully customized pace and syllabus.
                         </p>
                     </div>
 
@@ -119,7 +124,7 @@ export default function InvestmentPage() {
                         </div>
 
                         <div className="grid md:grid-cols-2 gap-8 items-stretch">
-                            {/* Card 1: Elementary & Middle Cohort ($240) */}
+                            {/* Card 1: Elementary & Middle Cohort ($220) */}
                             <div className="bg-blue-50 p-8 md:p-10 rounded-3xl border border-blue-100 shadow-md hover:shadow-xl transition-shadow flex flex-col justify-between">
                                 <div>
                                     <div className="flex items-center justify-between gap-2 mb-3">
@@ -138,7 +143,7 @@ export default function InvestmentPage() {
 
                                     <div className="mb-6">
                                         <div className="flex items-baseline gap-2 mb-2">
-                                            <span className="text-5xl font-bold text-primary">$240</span>
+                                            <span className="text-5xl font-bold text-primary">$220</span>
                                             <span className="text-gray-600 font-medium">/ month per track</span>
                                         </div>
                                         <p className="text-xs text-blue-600 font-semibold mb-3">
@@ -175,7 +180,7 @@ export default function InvestmentPage() {
                                     <div className="flex items-start gap-3">
                                         <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
                                         <p className="text-xs text-gray-600 font-medium leading-relaxed">
-                                            <strong>Effective Rate: ~$48/hr</strong>. Includes 5 hours of specialized PhD-led cohort instruction per month.
+                                            <strong>Effective Rate: $44/hr</strong>. Includes 5 hours of specialized PhD-led cohort instruction per month.
                                         </p>
                                     </div>
                                 </div>
@@ -246,7 +251,7 @@ export default function InvestmentPage() {
                     </div>
 
                     {/* Pathway 2: 1-on-1 Private Research Tracks */}
-                    <div className="max-w-5xl mx-auto">
+                    <div className="max-w-6xl mx-auto">
                         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-slate-200">
                             <div>
                                 <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-50 border border-purple-100 px-3 py-1 rounded-full mb-3">
@@ -260,11 +265,11 @@ export default function InvestmentPage() {
                             </p>
                         </div>
 
-                        <div className="grid md:grid-cols-2 gap-8 items-stretch">
-                            {/* Card 3: 1-on-1 Focused Mentorship - 75 Min ($500) */}
-                            <div className="bg-purple-50 p-8 md:p-10 rounded-3xl border border-purple-100 shadow-md hover:shadow-xl transition-shadow flex flex-col justify-between">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                            {/* Card 1: 1-on-1 Private Mentorship (75-Min · 1×/Week) ($400) */}
+                            <div className="bg-purple-50 p-7 md:p-8 rounded-3xl border border-purple-100 shadow-md hover:shadow-xl transition-shadow flex flex-col justify-between">
                                 <div>
-                                    <div className="flex items-center justify-between gap-2 mb-3">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                                         <span className="text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-100 px-3 py-1 rounded-md">
                                             1:1 Custom Pacing
                                         </span>
@@ -273,14 +278,14 @@ export default function InvestmentPage() {
                                         </span>
                                     </div>
 
-                                    <h4 className="text-2xl font-bold text-primary mb-2">1-on-1 Private Mentorship (75-Min)</h4>
+                                    <h4 className="text-xl md:text-2xl font-bold text-primary mb-2">1-on-1 Private Mentorship (75-Min · 1×/Week)</h4>
                                     <p className="text-gray-600 text-sm mb-6 pb-6 border-b border-purple-100">
-                                        Ideal for accelerated grade-skipping, targeted course mastery, or individualized AMC 8/10 prep.
+                                        Ideal for elementary/middle acceleration, Credit-by-Exam (CBE), or individualized AMC 8 prep.
                                     </p>
 
                                     <div className="mb-6">
                                         <div className="flex items-baseline gap-2 mb-2">
-                                            <span className="text-5xl font-bold text-primary">$500</span>
+                                            <span className="text-5xl font-bold text-primary">$400</span>
                                             <span className="text-gray-600 font-medium">/ month per track</span>
                                         </div>
                                         <p className="text-xs text-purple-600 font-semibold mb-3">
@@ -302,11 +307,11 @@ export default function InvestmentPage() {
                                         </li>
                                         <li className="flex items-start gap-3">
                                             <Check className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
-                                            <span className="text-slate-700 text-sm">Custom pace for Credit-by-Exam (CBE), honors acceleration, or contest math</span>
+                                            <span className="text-slate-700 text-sm">Custom pace for grade-skipping, honors acceleration, or contest math</span>
                                         </li>
                                         <li className="flex items-start gap-3">
                                             <Check className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
-                                            <span className="text-slate-700 text-sm">Direct communication with parents on progress &amp; milestones</span>
+                                            <span className="text-slate-700 text-sm">Direct parent communication on progress &amp; milestones</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -315,16 +320,16 @@ export default function InvestmentPage() {
                                     <div className="flex items-start gap-3">
                                         <Info className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
                                         <p className="text-xs text-gray-600 font-medium leading-relaxed">
-                                            <strong>Effective Rate: $100/hr</strong>. Focused 75-minute 1-on-1 sessions maximizing retention and individual breakthrough.
+                                            <strong>Effective Rate: $80/hr</strong>. Focused 75-minute 1-on-1 sessions maximizing retention and individual breakthrough.
                                         </p>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Card 4: 1-on-1 Intensive Research - 90 Min ($600) */}
-                            <div className="bg-purple-50 p-8 md:p-10 rounded-3xl border border-purple-100 shadow-md hover:shadow-xl transition-shadow flex flex-col justify-between">
+                            {/* Card 2: 1-on-1 Private Research (90-Min · 1×/Week) ($480) */}
+                            <div className="bg-purple-50 p-7 md:p-8 rounded-3xl border border-purple-100 shadow-md hover:shadow-xl transition-shadow flex flex-col justify-between">
                                 <div>
-                                    <div className="flex items-center justify-between gap-2 mb-3">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                                         <span className="text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-100 px-3 py-1 rounded-md">
                                             1:1 Deep Derivation
                                         </span>
@@ -333,14 +338,14 @@ export default function InvestmentPage() {
                                         </span>
                                     </div>
 
-                                    <h4 className="text-2xl font-bold text-primary mb-2">1-on-1 Private Research (90-Min)</h4>
+                                    <h4 className="text-xl md:text-2xl font-bold text-primary mb-2">1-on-1 Private Research (90-Min · 1×/Week)</h4>
                                     <p className="text-gray-600 text-sm mb-6 pb-6 border-b border-purple-100">
-                                        Ideal for AP Calculus/Statistics, AMC 10/12 &amp; AIME mastery, Digital SAT 800 prep, or STEM research.
+                                        Ideal for high school Algebra 2, Precalculus, AP Calculus/Statistics, Digital SAT, or AMC 10/12 &amp; AIME mastery.
                                     </p>
 
                                     <div className="mb-6">
                                         <div className="flex items-baseline gap-2 mb-2">
-                                            <span className="text-5xl font-bold text-primary">$600</span>
+                                            <span className="text-5xl font-bold text-primary">$480</span>
                                             <span className="text-gray-600 font-medium">/ month per track</span>
                                         </div>
                                         <p className="text-xs text-purple-600 font-semibold mb-3">
@@ -358,7 +363,7 @@ export default function InvestmentPage() {
                                         </li>
                                         <li className="flex items-start gap-3">
                                             <Check className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
-                                            <span className="text-slate-700 text-sm">Bespoke syllabus for advanced Olympiad proofs (AMC 10/12 &amp; AIME)</span>
+                                            <span className="text-slate-700 text-sm">Bespoke syllabus for high school GPA mastery &amp; Olympiad proofs</span>
                                         </li>
                                         <li className="flex items-start gap-3">
                                             <Check className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
@@ -375,7 +380,67 @@ export default function InvestmentPage() {
                                     <div className="flex items-start gap-3">
                                         <Info className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
                                         <p className="text-xs text-gray-600 font-medium leading-relaxed">
-                                            <strong>Effective Rate: $100/hr</strong>. Six full hours per month of intensive 1-on-1 PhD mentorship and research guidance.
+                                            <strong>Effective Rate: $80/hr</strong>. Six full hours per month of intensive 1-on-1 PhD mentorship and derivation.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Card 3: 1-on-1 GPA Intensive (60-Min · 2×/Week) ($640) */}
+                            <div className="bg-purple-50 p-7 md:p-8 rounded-3xl border border-purple-100 shadow-md hover:shadow-xl transition-shadow flex flex-col justify-between">
+                                <div>
+                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-100 px-3 py-1 rounded-md">
+                                            1:1 High-Frequency
+                                        </span>
+                                        <span className="text-xs font-semibold text-gray-600">
+                                            2× 60 Min / Week
+                                        </span>
+                                    </div>
+
+                                    <h4 className="text-xl md:text-2xl font-bold text-primary mb-2">1-on-1 GPA Intensive (60-Min · 2×/Week)</h4>
+                                    <p className="text-gray-600 text-sm mb-6 pb-6 border-b border-purple-100">
+                                        Ideal for high school students needing consistent twice-weekly momentum aligned with weekly quizzes, tests, and AP pacing.
+                                    </p>
+
+                                    <div className="mb-6">
+                                        <div className="flex items-baseline gap-2 mb-2">
+                                            <span className="text-5xl font-bold text-primary">$640</span>
+                                            <span className="text-gray-600 font-medium">/ month per track</span>
+                                        </div>
+                                        <p className="text-xs text-purple-600 font-semibold mb-3">
+                                            Two 60-minute 1:1 sessions per week · 8 sessions/mo (8 hrs/mo)
+                                        </p>
+                                        <p className="text-xs text-gray-600 leading-relaxed italic border-l-2 border-purple-200 pl-3">
+                                            High-frequency mentorship designed to maintain continuous academic momentum and master every school unit before exam day.
+                                        </p>
+                                    </div>
+
+                                    <ul className="space-y-3.5 mb-8">
+                                        <li className="flex items-start gap-3">
+                                            <Check className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
+                                            <span className="text-slate-700 text-sm">Eight 60-minute private 1-on-1 sessions per month (8 hrs/mo avg.)</span>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <Check className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
+                                            <span className="text-slate-700 text-sm">Continuous mid-week check-ins to close gaps before school quizzes and exams</span>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <Check className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
+                                            <span className="text-slate-700 text-sm">Full alignment with school syllabus (Algebra 2, Precalculus, AP Calculus)</span>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <Check className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
+                                            <span className="text-slate-700 text-sm">Structured homework accountability &amp; direct parent progress updates</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div className="mt-4 bg-white rounded-xl p-4 border border-purple-100">
+                                    <div className="flex items-start gap-3">
+                                        <Info className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
+                                        <p className="text-xs text-gray-600 font-medium leading-relaxed">
+                                            <strong>Effective Rate: $80/hr</strong>. Eight full hours per month of high-touch, twice-weekly PhD mentorship.
                                         </p>
                                     </div>
                                 </div>

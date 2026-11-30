@@ -64,6 +64,23 @@ export default function RootLayout({
         className={`${inter.variable} ${playfair.variable} antialiased bg-white text-primary`}
       >
         <Script
+          id="suppress-extension-errors"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              if (typeof window !== 'undefined') {
+                window.addEventListener('unhandledrejection', function(e) {
+                  var stack = (e && e.reason && e.reason.stack) ? String(e.reason.stack) : '';
+                  if (stack.indexOf('postUserData') !== -1 || (stack.indexOf('<anonymous>') !== -1 && String(e.reason).indexOf('Failed to fetch') !== -1)) {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                  }
+                }, true);
+              }
+            `,
+          }}
+        />
+        <Script
           id="local-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

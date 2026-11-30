@@ -8,14 +8,6 @@ import { ArrowRight, CheckCircle2, GraduationCap, MapPin, Users, BookOpen, UserC
 // 요일/시간 수정용 배열
 const koreanGroupLabs = [
     {
-        name: "AMC 10",
-        subtitle: "고등 경시 & AIME 진출 대비반",
-        grades: "8–10학년",
-        duration: "주 1회 90분",
-        schedule: "토요일 오후 3:00 (Sat 3:00 PM)",
-        description: "AIME 합격을 목표로 대수·정수론·기하·조합론의 고난도 추론과 계산 지배력(Computational Dominance)을 훈련합니다.",
-    },
-    {
         name: "AMC 8",
         subtitle: "중등 경시 & Mathcounts 핵심반",
         grades: "5–8학년",
@@ -74,7 +66,7 @@ const koreanPrivateRoster = [
         school: "Westwood High",
         subtitle: "1:1 고교 내신(GPA) & 심화 과정",
         duration: "주 1회 90분",
-        schedule: "일요일 오전 10:00 (Sun 10:00 AM)",
+        schedule: "목요일 오후 7:00 (Thu 7:00 PM)",
         focus: "Westwood 고교 Precalculus 내신 완벽 대비 · Foerster 교재 기반 삼각함수·벡터·함수 모델링",
     },
     {
@@ -115,15 +107,6 @@ const koreanWeeklyCalendar = [
         dayShort: "SUN",
         dayKor: "일요일",
         sessions: [
-            {
-                startHour: 10,
-                startMin: 0,
-                durationMin: 90,
-                time: "10:00 – 11:30 AM",
-                title: "Precalculus",
-                type: "private" as const,
-                meta: "1:1 · 10학년 · Westwood HS",
-            },
             {
                 startHour: 19,
                 startMin: 30,
@@ -210,7 +193,17 @@ const koreanWeeklyCalendar = [
     {
         dayShort: "THU",
         dayKor: "목요일",
-        sessions: [],
+        sessions: [
+            {
+                startHour: 19,
+                startMin: 0,
+                durationMin: 90,
+                time: "7:00 – 8:30 PM",
+                title: "Precalculus",
+                type: "private" as const,
+                meta: "1:1 · 10학년 · Westwood HS",
+            },
+        ],
     },
     {
         dayShort: "FRI",
@@ -231,15 +224,6 @@ const koreanWeeklyCalendar = [
         dayShort: "SAT",
         dayKor: "토요일",
         sessions: [
-            {
-                startHour: 15,
-                startMin: 0,
-                durationMin: 90,
-                time: "3:00 – 4:30 PM",
-                title: "AMC 10",
-                type: "group" as const,
-                meta: "그룹 랩 · 8–10학년",
-            },
             {
                 startHour: 19,
                 startMin: 30,
@@ -403,7 +387,7 @@ export default function KoreanClient() {
                             <div>
                                 <h3 className="text-xl font-bold text-primary mb-2">5. 독보적 가치와 합리적 투자</h3>
                                 <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong>체계적인 수업 시간 및 합리적 비용:</strong> 초·중등 및 AMC 8 과정은 집중도를 극대화하고 수업 후반부 피로도를 없애는 <strong>고밀도 75분 포맷(월 $240)</strong>으로, 고등 및 AMC 10/12·AIME 과정은 심층 증명을 위한 <strong>90분 포맷(월 $280)</strong>으로 운영됩니다. 1:1 개인 연구 과정은 <strong>월 $500(75분) / 월 $600(90분)</strong>(Investment 메뉴 참조)으로 전직 대학교수가 직접 강의하는 압도적인 교육의 질을 경험하실 수 있습니다.</li>
+                                    <li><strong>체계적인 수업 시간 및 합리적 투자:</strong> 초·중등 및 AMC 8 코호트는 집중도를 극대화하고 수업 후반부 피로도를 없애는 <strong>고밀도 75분 포맷(월 $220 · $44/hr)</strong>으로, 고등 및 AMC 10/12·AIME 코호트는 심층 증명을 위한 <strong>90분 포맷(월 $280 · ~$47/hr)</strong>으로 운영됩니다. 1:1 프라이빗 수업(시간당 $80 기준)은 <strong>주 1회 75분(월 $400) / 주 1회 90분(월 $480) / 주 2회 60분 고교 내신 집중반(월 $640)</strong>(Investment 메뉴 참조)으로 전직 대학교수가 직접 지도하는 압도적인 교육의 질을 경험하실 수 있습니다.</li>
                                     <li><strong>소수 정예 코호트(3–6명) &amp; 1:1 고교 내신 맞춤 멘토링:</strong> 동료 학생들과의 협동 문제 풀이 및 실전 모의 경시 시너지를 위한 3–6명 정원 코호트 수업과, <strong>Westwood · McNeil · Vandegrift 고교 내신 수학(GPA) 및 AP 과정</strong>에 100% 맞춘 1:1 프라이빗 수업을 함께 운영합니다.</li>
                                     <li><strong>미래를 위한 최적화된 선택:</strong> 중고교 시절의 시행착오를 줄여 수학을 조기에 마스터하고 경시 성과까지 거두는 것이 가장 경제적이고 확실한 입시 전략입니다.</li>
                                 </ul>

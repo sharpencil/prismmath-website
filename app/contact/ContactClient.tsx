@@ -114,7 +114,6 @@ export default function Contact() {
                                     </div>
                                     <div className="space-y-2.5">
                                         {[
-                                            { name: "AMC 10", detail: "90 Min/Wk · Grades 8–10", schedule: "Sat, 3:00 PM" },
                                             { name: "AMC 8", detail: "75 Min/Wk · Grades 5–8", schedule: "Fri, 7:00 PM" },
                                             { name: "Algebra 1", detail: "75 Min/Wk · Grades 6–8", schedule: "Tue, 4:10 PM" },
                                             { name: "Algebra 1 CBE Prep", detail: "75 Min/Wk · Grades 6–8", schedule: "Wed, 4:10 PM" },
@@ -165,7 +164,7 @@ export default function Contact() {
                                         {[
                                             { course: "AP Calculus AB", grade: "G11", school: "Westwood HS", schedule: "Sat, 7:30 PM" },
                                             { course: "AP Calculus AB", grade: "G12", school: "Westwood HS", schedule: "Sun, 7:30 PM" },
-                                            { course: "Precalculus", grade: "G10", school: "Westwood HS", schedule: "Sun, 10:00 AM" },
+                                            { course: "Precalculus", grade: "G10", school: "Westwood HS", schedule: "Thu, 7:00 PM" },
                                             { course: "Precalculus", grade: "G10", school: "Westwood HS", schedule: "Mon, 5:30 PM" },
                                             { course: "Algebra 2", grade: "G9", school: "Vandegrift HS", schedule: "Tue, 8:00 PM" },
                                         ].map((item, idx) => (
