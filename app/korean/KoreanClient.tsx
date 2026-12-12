@@ -36,7 +36,7 @@ const koreanGroupLabs = [
         subtitle: "Junior Math Lab · 초등 심화 4",
         grades: "4학년",
         duration: "주 1회 75분",
-        schedule: "수요일 오후 5:45 (Wed 5:45 PM)",
+        schedule: "목요일 오후 3:10 (Thu 3:10 PM)",
         description: "싱가포르 수학(Dimensions Math)의 시각적 모델링과 다단계 논리 추론을 통해 탄탄한 수리 사고력을 기릅니다.",
     },
 ];
@@ -179,21 +179,21 @@ const koreanWeeklyCalendar = [
                 type: "group" as const,
                 meta: "그룹 랩 · 6–8학년",
             },
-            {
-                startHour: 17,
-                startMin: 45,
-                durationMin: 75,
-                time: "5:45 – 7:00 PM",
-                title: "Junior Lab 4",
-                type: "group" as const,
-                meta: "그룹 랩 · 4학년",
-            },
         ],
     },
     {
         dayShort: "THU",
         dayKor: "목요일",
         sessions: [
+            {
+                startHour: 15,
+                startMin: 10,
+                durationMin: 75,
+                time: "3:10 – 4:25 PM",
+                title: "Junior Lab 4",
+                type: "group" as const,
+                meta: "그룹 랩 · 4학년",
+            },
             {
                 startHour: 19,
                 startMin: 0,

@@ -458,7 +458,7 @@ export default function InvestmentPage() {
                                 </span>
                             </div>
                             <blockquote className="text-slate-700 text-sm md:text-base leading-relaxed italic mb-4">
-                                &ldquo;My student loved the very first Calculus lesson today—I have never seen them talk this excitedly after a math class. They told me they had no idea how important foundational concepts were until today. <strong className="text-primary not-italic font-semibold">The moment they heard Dr. Ryu&apos;s explanation, everything clicked in their head, and they finally understood why the problems they couldn&apos;t solve before hadn&apos;t been working.</strong> They said they finally found the mentor they truly needed.&rdquo;
+                                &ldquo;My daughter loved her very first Calculus lesson today—I have never seen her talk this excitedly after a math class. She told me she had no idea how important foundational concepts were until today. <strong className="text-primary not-italic font-semibold">The moment she heard Dr. Ryu&apos;s explanation, everything clicked in her head, and she finally understood why the problems she couldn&apos;t solve before hadn&apos;t been working.</strong> She said she finally found the mentor she truly needed.&rdquo;
                             </blockquote>
                             <div className="text-xs font-bold text-primary">
                                 — Parent of a Westwood High AP Calculus 1:1 Student <span className="font-normal text-slate-500">(Translated from Korean)</span>
