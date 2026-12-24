@@ -18,7 +18,7 @@ export default function DiagnosticPdfBanner({ className }: DiagnosticPdfBannerPr
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="space-y-2.5 max-w-2xl">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary text-accent text-[11px] font-bold uppercase tracking-wider">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-50 text-[#0284C7] border border-sky-200 text-[11px] font-bold uppercase tracking-wider">
                         <FileText className="w-3.5 h-3.5 shrink-0" />
                         <span>FREE PDF DIAGNOSTIC</span>
                     </div>
@@ -37,9 +37,9 @@ export default function DiagnosticPdfBanner({ className }: DiagnosticPdfBannerPr
                         href="/downloads/prismmath-algebra1-diagnostic.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2.5 w-full md:w-auto px-6 py-3.5 rounded-full bg-primary text-white text-sm font-bold hover:bg-[#002f5f] transition-all shadow-sm hover:shadow-md group"
+                        className="inline-flex items-center justify-center gap-2.5 w-full md:w-auto px-6 py-3.5 rounded-lg bg-accent text-primary text-sm font-bold shadow-sm hover:brightness-95 hover:shadow-md transition-all group"
                     >
-                        <Download className="w-4 h-4 text-accent group-hover:translate-y-0.5 transition-transform shrink-0" />
+                        <Download className="w-4 h-4 text-primary group-hover:translate-y-0.5 transition-transform shrink-0" />
                         <span>진단 PDF 무료 다운로드</span>
                     </a>
                 </div>

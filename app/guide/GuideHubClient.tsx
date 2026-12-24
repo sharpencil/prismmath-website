@@ -28,6 +28,11 @@ interface GuideHubClientProps {
 export default function GuideHubClient({ articles }: GuideHubClientProps) {
     const [activeCategory, setActiveCategory] = useState<FilterOption>('전체');
 
+    const visibleTabs = FILTER_TABS.filter(
+        (category) =>
+            category === '전체' || articles.some((article) => article.category === category)
+    );
+
     const filteredArticles =
         activeCategory === '전체'
             ? articles
@@ -42,7 +47,7 @@ export default function GuideHubClient({ articles }: GuideHubClientProps) {
                     aria-label="가이드 카테고리 필터"
                     className="flex flex-wrap items-center justify-center gap-2.5 mb-12"
                 >
-                    {FILTER_TABS.map((category) => {
+                    {visibleTabs.map((category) => {
                         const isActive = activeCategory === category;
                         const count =
                             category === '전체'

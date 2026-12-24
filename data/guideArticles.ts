@@ -29,10 +29,16 @@ export interface GuideSubBlock {
     body: string;
 }
 
+export interface GuideStageGroup {
+    title: string;
+    items: string[];
+}
+
 export interface GuideSection {
     heading: string;
     body: string[];
     bullets?: string[];
+    stages?: GuideStageGroup[];
     subBlock?: GuideSubBlock;
     table?: GuideTable;
     callout?: GuideCallout;
@@ -339,6 +345,113 @@ export const guideArticles: GuideArticle[] = [
             title: '우리 아이의 LISD Pathway 배치나 Exam for Acceleration(EA) 준비 여부가 궁금하신가요? Dr. Young Ryu와 1:1로 진단해 보세요.',
             description:
                 '리앤더·시더파크에서 차로 15~20분 거리인 Northwest Austin(Spicewood/Westwood 인근)에서 LISD 수학 트랙 배치, 월반 대비, 고교 AP·IB 전략까지 한국어로 편하게 상담받으실 수 있습니다.',
+        },
+    },
+    {
+        slug: 'math-competitions-guide',
+        category: '경시대회',
+        title: '오스틴 초·중등 수학 경시대회(MOEMS · AMC 8/10) 입문 가이드',
+        summary:
+            '학교 수학을 수월하게 따라가는 학생이라면 언제, 어떤 경시대회부터 시작하는 것이 좋을까요? MOEMS와 AMC 8/10의 출제 성향 차이부터 학년별 교재(Dimensions Math · AoPS) 로드맵, 그리고 경시 준비가 고교 AP 수학에 주는 진짜 이점까지 정리했습니다.',
+        publishedAt: '2026-12-24',
+        readTime: '6분',
+        sections: [
+            {
+                heading: '1. MOEMS(초등)와 AMC 8/10(중·고등), 무엇이 다를까요?',
+                body: [
+                    '미국 초·중등 수학 경시대회는 단순히 ‘어려운 계산을 빨리 푸는 시험’이 아닙니다. 학교 교과에서는 다루지 않는 **경우의 수(Counting), 정수론(Number Theory), 논리적 추론**을 통해 낯선 문제를 스스로 돌파하는 힘을 평가합니다. 오스틴 지역 학생들이 가장 많이 도전하는 세 가지 대회의 구조는 다음과 같습니다.',
+                ],
+                table: {
+                    caption: '오스틴 초·중등 주요 수학 경시대회(MOEMS · AMC 8 · AMC 10) 비교',
+                    headers: ['대회명', '권장 대상', '문항 수 및 시간', '출제 성향 및 특징'],
+                    rows: [
+                        [
+                            'MOEMS (Div E / Div M)',
+                            '초등 4~5학년 (Div E), 중등 6~8학년 (Div M)',
+                            '월 1회, 총 5회 (5문항 / 30분)',
+                            '단답형 주관식. 11월~3월 매달 치르며, 학교 방과후 클럽(Math Olympiad Club)을 통해 접하는 경우가 많음. 사고력 입문에 최적.',
+                        ],
+                        [
+                            'AMC 8',
+                            '8학년 이하 (주로 6~8학년, 심화 초등 5학년)',
+                            '25문항 객관식 (40분 / 계산기 금지)',
+                            '매년 1월 시행. 미국 공식 중등 경시의 관문. 1~15번은 교과 응용, 16~25번은 창의적 문제 해결력과 시간 배분이 핵심.',
+                        ],
+                        [
+                            'AMC 10',
+                            '10학년 이하 (주로 8~10학년)',
+                            '25문항 객관식 (75분 / 계산기 금지)',
+                            '매년 11월(10A/10B) 시행. 상위권 입상 시 초청 대회인 **AIME** 진출 자격 부여. 대수·기하·조합·정수론의 깊이 있는 통합 사고 요구.',
+                        ],
+                    ],
+                },
+                callout: {
+                    title: '오스틴 지역 응시 팁 (학교 클럽 vs 외부 응시)',
+                    content:
+                        'RRISD·LISD 일부 초·중학교는 교내 Math Olympiad(MOEMS)나 AMC 8 클럽을 자체 운영하지만, 학교에 따라 개설되지 않거나 선착순·선발 시험으로 인원을 제한하는 경우가 많습니다. 재학 중인 학교에 시험 일정이 없더라도 지역 테스트 센터나 외부 기관을 통해 AMC 8/10 응시가 가능하므로, 가을 학기 초(9~10월)에 미리 등록 일정을 확인해 두는 것이 안전합니다.',
+                },
+            },
+            {
+                heading: '2. 입시 스펙을 넘어, 경시 준비가 학교 심화·AP 수학에 주는 진짜 이점',
+                body: [
+                    '많은 학부모님이 “꼭 입상하지 못할 거라면 경시대회 준비가 시간 낭비 아닐까?”라고 고민하십니다. 하지만 현장에서 학생들을 지도해 보면, 경시 수학의 진짜 가치는 상장보다 **고교 상위 수학을 버텨내는 문제 해결 체력**에 있습니다.',
+                ],
+                bullets: [
+                    '공식 암기의 한계 돌파: 학교 내신은 배운 유형을 반복 연습하면 A를 받을 수 있지만, 고교 Algebra 2 Honors, Precalculus, AP Calculus BC의 변별력 문항은 처음 보는 조건을 스스로 식으로 세워야 합니다. 경시 훈련을 거친 학생은 낯선 문제를 만나도 당황하지 않고 여러 접근법을 시도합니다.',
+                    '계산기 없는 수 감각(Number Sense): MOEMS와 AMC는 모두 계산기 사용이 금지됩니다. 숫자의 구조와 약수·배수, 대칭성을 이용해 계산을 단순화하는 습관이 자연스럽게 길러져 학교 시험에서도 실수가 현저히 줄어듭니다.',
+                    '월반(CBE/EA) 및 심화 트랙의 안전장치: RRISD Accelerated나 LISD Pathway 3처럼 빠른 진도를 밟는 학생들에게 경시 수학은 얇게 훑고 지나가기 쉬운 개념에 ‘깊이’를 더해주는 가장 확실한 보완재입니다.',
+                ],
+            },
+            {
+                heading: '3. 학년별 추천 시작 시기와 교재(Dimensions Math · AoPS) 가이드',
+                body: [
+                    '경시 준비는 무조건 일찍 시작하는 것보다 **학교 정규 교과에서 흔들림 없이 A를 유지하고, 수학적 호기심이 살아 있을 때** 단계적으로 진입하는 것이 좋습니다.',
+                ],
+                stages: [
+                    {
+                        title: '초등 3~5학년 (사고력 입문기)',
+                        items: [
+                            '목표: MOEMS Division E 경험, 단순 연산 위주 학습에서 벗어나 시각적 모델링과 논리적 사고력 다지기',
+                            '추천 교재: Singapore Dimensions Math (바 모델 기반의 원리·사고력 완성), MOEMS 기출문제집 (Math Olympiad Contest Problems)',
+                        ],
+                    },
+                    {
+                        title: '중등 6~7학년 (AMC 8 본격 준비기)',
+                        items: [
+                            '목표: Pre-Algebra 개념 완성 및 AMC 8 중·상위권(15~20점 이상) 도달',
+                            '추천 교재: AoPS Prealgebra, AoPS Introduction to Counting & Probability (중등 과정에서 가장 낯선 경우의 수 영역 보강)',
+                        ],
+                    },
+                    {
+                        title: '중등 8학년 ~ 고등 10학년 (AMC 10 & AIME 도전기)',
+                        items: [
+                            '목표: Algebra 1·Geometry 완료 후 대수·기하·정수론 통합 심화, AMC 10 및 AIME 진출 도전',
+                            '추천 교재: AoPS Introduction to Algebra / Geometry / Number Theory, 최근 10개년 AMC 8/10 기출 분석',
+                        ],
+                    },
+                ],
+                callout: {
+                    title: '심화 교재 독학 시 주의할 점',
+                    content:
+                        'Singapore Dimensions Math나 AoPS는 최고의 교재이지만, 공식 요약형 문제집이 아니라 학생 스스로 개념을 연결하고 원리를 발견하도록 설계되어 있습니다. 문제당 충분히 고민하는 습관이 잡히지 않은 상태에서 혼자 진도만 빼려다 지쳐 수학 흥미를 잃는 경우도 많으므로, 초반에는 적절한 가이드와 풀이 피드백이 함께 이루어지는 것이 중요합니다.',
+                },
+            },
+            {
+                heading: '4. PRISMMath 경시대회 준비반 & Junior Math Lab 안내',
+                body: [
+                    '경시 수학은 정답을 맞히는 것보다 **“왜 이 접근이 통했는지, 더 우아한 풀이는 없는지”**를 토론하고 정리하는 과정에서 실력이 폭발적으로 늡니다.',
+                    'PRISMMath에서는 학년과 준비도에 맞춰 두 가지 심화 트랙을 운영합니다.',
+                ],
+                bullets: [
+                    'Junior Math Lab (초등 고학년 ~ 중등 입문): **Singapore Dimensions Math**를 중심으로 단순 연산 반복에서 벗어나 원리 탐구, 바 모델(Bar Model) 문장제 해석, MOEMS 유형까지 사고력 문제 해결의 즐거움을 키우는 소그룹 랩(Lab) 수업',
+                    '경시대회 준비반 (AMC 8 / AMC 10): 정수론·조합·기하·대수 핵심 원리를 체계적으로 정리하고, 기출 변형 문제 풀이와 풀이 과정 첨삭을 통해 실전 감각을 끌어올리는 집중반',
+                ],
+            },
+        ],
+        cta: {
+            title: '우리 아이가 지금 MOEMS나 AMC 8/10을 시작해도 될 시기인지 궁금하신가요? Dr. Young Ryu와 1:1로 진단해 보세요.',
+            description:
+                'Northwest Austin(Spicewood/Westwood 인근)에서 학생의 현재 사고력 수준과 학교 트랙을 함께 분석해 가장 무리 없는 심화·경시 로드맵을 설계해 드립니다.',
         },
     },
 ];

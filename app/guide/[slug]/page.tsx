@@ -227,6 +227,47 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                     </ul>
                                 )}
 
+                                {/* Stage Roadmap Groups (Grade-level nested bullets) */}
+                                {section.stages && section.stages.length > 0 && (
+                                    <div className="space-y-4 pt-1">
+                                        {section.stages.map((stage, stIdx) => (
+                                            <div
+                                                key={stIdx}
+                                                className="rounded-xl bg-slate-50/90 border border-slate-200/80 p-5 space-y-2.5"
+                                            >
+                                                <h3 className="text-base font-bold text-primary leading-snug break-keep">
+                                                    {stage.title}
+                                                </h3>
+                                                <ul className="space-y-2 pl-1">
+                                                    {stage.items.map((item, iIdx) => {
+                                                        const colonIndex = item.indexOf(':');
+                                                        const hasLead = colonIndex > 0 && colonIndex < 20;
+                                                        const lead = hasLead ? item.slice(0, colonIndex + 1) : null;
+                                                        const rest = hasLead ? item.slice(colonIndex + 1) : item;
+
+                                                        return (
+                                                            <li
+                                                                key={iIdx}
+                                                                className="flex items-start gap-2.5 text-sm sm:text-[15px] text-slate-700 leading-[1.8] break-keep"
+                                                            >
+                                                                <span className="w-1.5 h-1.5 rounded-full bg-accent-text shrink-0 mt-2.5" />
+                                                                <span>
+                                                                    {lead && (
+                                                                        <strong className="font-bold text-primary">
+                                                                            {lead}
+                                                                        </strong>
+                                                                    )}
+                                                                    {renderInlineText(rest)}
+                                                                </span>
+                                                            </li>
+                                                        );
+                                                    })}
+                                                </ul>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+
                                 {/* Sub-heading Note Block */}
                                 {section.subBlock && (
                                     <div className="pt-2 space-y-2.5">
@@ -271,7 +312,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                                                             : 'text-slate-700'
                                                                     }`}
                                                                 >
-                                                                    {cell}
+                                                                    {renderInlineText(cell)}
                                                                 </td>
                                                             ))}
                                                         </tr>
