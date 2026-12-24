@@ -1,7 +1,20 @@
 import Link from 'next/link';
 import { ArrowRight, MessageSquareText } from 'lucide-react';
 
-export default function GuideCta() {
+interface GuideCtaProps {
+    title?: string;
+    description?: string;
+}
+
+const DEFAULT_TITLE =
+    '우리 아이의 미국 학군 수학 배치나 귀국 대비 진도 갭(Gap)이 궁금하신가요? Dr. Young Ryu와 1:1로 진단해 보세요.';
+const DEFAULT_DESCRIPTION =
+    'RRISD · LISD 수학 트랙 배치, CBE 월반 준비, 귀국 대비 커리큘럼까지 한국어로 편하게 상담받으실 수 있습니다.';
+
+export default function GuideCta({
+    title = DEFAULT_TITLE,
+    description = DEFAULT_DESCRIPTION,
+}: GuideCtaProps) {
     return (
         <aside className="mt-16 rounded-2xl bg-slate-50 border border-slate-200/90 p-7 sm:p-9 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
@@ -11,10 +24,10 @@ export default function GuideCta() {
                         <span>1:1 Academic Diagnosis</span>
                     </div>
                     <p className="text-base sm:text-lg font-semibold text-primary leading-relaxed break-keep">
-                        우리 아이의 미국 학군 수학 배치나 귀국 대비 진도 갭(Gap)이 궁금하신가요? Dr. Young Ryu와 1:1로 진단해 보세요.
+                        {title}
                     </p>
                     <p className="text-xs sm:text-sm text-slate-500 leading-relaxed break-keep">
-                        RRISD · LISD 수학 트랙 배치, CBE 월반 준비, 귀국 대비 커리큘럼까지 한국어로 편하게 상담받으실 수 있습니다.
+                        {description}
                     </p>
                 </div>
 

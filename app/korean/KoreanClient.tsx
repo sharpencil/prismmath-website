@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, GraduationCap, MapPin, Users, BookOpen, UserCheck, Calendar, Clock, AlertCircle } from 'lucide-react';
+import DiagnosticPdfBanner from '@/components/DiagnosticPdfBanner';
 
 // 요일/시간 수정용 배열
 const koreanGroupLabs = [
@@ -886,6 +887,9 @@ export default function KoreanClient() {
             {/* Contact / Consultation Section */}
             <section className="py-24 px-6 bg-slate-50 border-t border-slate-200">
                 <div className="container mx-auto max-w-4xl">
+                    {/* Free Diagnostic PDF Banner */}
+                    <DiagnosticPdfBanner className="mb-10" />
+
                     <div className="bg-primary rounded-3xl p-8 md:p-16 text-center shadow-xl relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-accent to-transparent"></div>
                         <h2 className="text-3xl md:text-4xl font-serif font-bold text-white mb-6">입학 및 상담 문의</h2>

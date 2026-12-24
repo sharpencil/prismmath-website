@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import GuideCta from '@/components/GuideCta';
+import DiagnosticPdfBanner from '@/components/DiagnosticPdfBanner';
 import GuideHubClient from './GuideHubClient';
 import { guideArticles } from '@/data/guideArticles';
 import { BookOpen } from 'lucide-react';
@@ -60,6 +61,13 @@ export default function GuidePage() {
                     <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed break-keep">
                         오스틴·테일러 한인 가정을 위한 미국 학군 수학 트랙 및 귀국 대비 로드맵
                     </p>
+                </div>
+            </section>
+
+            {/* Free Diagnostic PDF Banner */}
+            <section className="pt-10 px-6">
+                <div className="container mx-auto max-w-6xl">
+                    <DiagnosticPdfBanner />
                 </div>
             </section>
 

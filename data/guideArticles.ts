@@ -24,22 +24,36 @@ export interface GuideCallout {
     content: string;
 }
 
+export interface GuideSubBlock {
+    title: string;
+    body: string;
+}
+
 export interface GuideSection {
     heading: string;
     body: string[];
     bullets?: string[];
+    subBlock?: GuideSubBlock;
     table?: GuideTable;
     callout?: GuideCallout;
+    showDiagnosticPdf?: boolean;
+}
+
+export interface GuideCtaContent {
+    title: string;
+    description: string;
 }
 
 export interface GuideArticle {
     slug: string;
     category: GuideCategory;
+    tag?: string;
     title: string;
     summary: string;
     publishedAt: string;
     readTime: string;
     sections: GuideSection[];
+    cta?: GuideCtaContent;
 }
 
 export const guideArticles: GuideArticle[] = [
@@ -99,6 +113,7 @@ export const guideArticles: GuideArticle[] = [
                     content:
                         '무조건 빠른 월반이 정답은 아닙니다. 특히 Westwood나 Vandegrift 고교의 Honors Algebra 2와 Precalculus는 시험 난이도와 증명 요구 수준이 매우 높기 때문에, 속도(Acceleration)보다 대수적 구조 이해(Conceptual Depth)가 먼저 점검되어야 합니다.',
                 },
+                showDiagnosticPdf: true,
             },
         ],
     },
@@ -231,6 +246,100 @@ export const guideArticles: GuideArticle[] = [
                 },
             },
         ],
+    },
+    {
+        slug: 'lisd-math-pathways',
+        category: '학군/수학 트랙',
+        tag: '리앤더(LISD) 학군',
+        title: '리앤더(LISD) 중·고등 수학 트랙 완벽 가이드: Pathway 2·3, 월반(EA/CBE), 고교 AP·IB 전략',
+        summary:
+            '시더파크·리앤더·포포인트(Four Points) 지역 학부모님을 위해 LISD만의 독특한 수학 트랙(Math 5/6~7/8) 구조부터 월반 시험(EA) 규정, 그리고 최신 고교 IB 프로그램 통합 변화까지 한눈에 정리했습니다.',
+        publishedAt: '2026-12-24',
+        readTime: '6분',
+        sections: [
+            {
+                heading: '1. LISD만의 3가지 수학 트랙 (Pathway 1 · 2 · 3) 한눈에 보기',
+                body: [
+                    '오스틴 인근의 라운드락 학군(RRISD)과 달리, 리앤더 학군(LISD)은 초등 5학년부터 중학교 7학년까지의 수학 과정을 두 학년씩 압축해 연결하는 **Math 5/6 → Math 6/7 → Math 7/8** 체계를 운영합니다. 이름만 봐서는 정확히 어느 학년 진도인지 헷갈리기 쉬워, 중학교 진학 전 전체 로드맵을 미리 파악해 두는 것이 중요합니다.',
+                    '특히 2025–26학년도 6학년부터 본격 도입된 **Pathway 3(2년 선행)** 덕분에, 수학적 역량이 충분한 학생들은 별도의 외부 월반 없이도 8학년에 Geometry까지 마칠 수 있는 공식 경로가 열렸습니다.',
+                ],
+                table: {
+                    caption: '리앤더 학군(LISD) Pathway 1 · 2 · 3 학년별 수학 진도 및 진입 기준',
+                    headers: ['트랙 구분', '5학년', '6학년', '7학년', '8학년', '주요 진입 기준'],
+                    rows: [
+                        ['Pathway 1 (표준)', 'Math 5', 'Math 6', 'Math 7', 'Math 8', '학년별 정규 과정'],
+                        [
+                            'Pathway 2 (1년 선행)',
+                            'Math 5/6',
+                            'Math 6/7',
+                            'Math 7/8',
+                            'Algebra 1 Advanced',
+                            'STAAR·MAP 상위 40% 자동 배치 (학부모 요청 가능)',
+                        ],
+                        [
+                            'Pathway 3 (2년 선행)',
+                            'Math 5/6',
+                            'Math 7/8',
+                            'Algebra 1 Advanced',
+                            'Geometry Advanced',
+                            '6학년 진입 전 Math 6/7 배치고사 통과',
+                        ],
+                    ],
+                },
+                callout: {
+                    title: '중학교에서 듣는 고교 학점(HS Credit) 과목, GPA는 어떻게 될까요?',
+                    content:
+                        '중학교 7~8학년에 수강하는 Algebra 1 Advanced와 Geometry Advanced는 고등학교 졸업 학점(HS Credit)으로 공식 인정되지만, **고등학교 내신(HS GPA) 산정에는 합산되지 않습니다.** 따라서 중학교 시절에는 단순한 점수 따기보다, 9학년 Algebra 2와 고교 AP 수학에서 흔들리지 않을 대수·기하 원리를 단단히 다지는 데 집중해야 합니다.',
+                },
+            },
+            {
+                heading: '2. LISD 월반 시험(Exam for Acceleration / EA) 규정과 현실적인 함정',
+                body: [
+                    '인근 학군에서 흔히 부르는 CBE(Credit by Exam)를 리앤더 학군에서는 공식적으로 **Exam for Acceleration(EA)**이라고 부릅니다. Pathway 2에서 Pathway 3로 올라가거나 특정 학년 과정을 건너뛰고 싶을 때 활용하는 제도이지만, 아래 3가지 규정을 정확히 확인하셔야 합니다.',
+                ],
+                bullets: [
+                    '엄격한 합격 기준 (각 학기 80점 이상): UT High School 또는 Texas Tech(TTU) 시험을 기준으로 **1학기(A)와 2학기(B) 시험 모두 각각 80점 이상**을 받아야 합니다. 두 학기 평균이 80점을 넘더라도 한 학기가 79점이면 불합격 처리됩니다.',
+                    '응시 비용과 재응시 규정: 학군이 지정한 정규 기간 내 첫 응시는 무료입니다. 다만 고교 학점 과목의 경우 불합격 시 카운슬러 승인을 거쳐 최대 2회까지 재응시할 수 있으며, 재응시 비용은 학부모 자비 부담입니다.',
+                    '놓치기 쉬운 마감 일정: 통상적으로 월반 시험 신청 마감은 **5월 1일**, 외부 성적 제출 마감은 새 학기 시작 전 **8월 1일**로 매우 빠릅니다. 여름방학에 급하게 준비하기보다 봄 학기부터 일정을 잡아두어야 합니다.',
+                ],
+                subBlock: {
+                    title: '현장에서 자주 보는 월반의 함정',
+                    body: '8학년 Geometry Advanced처럼 소수 인원이 듣는 상위 과목은 학생이 배정된 중학교(Canyon Ridge MS, Four Points MS, Cedar Park MS, Stiles MS 등) 캠퍼스에 개설되지 않아, 학부모가 직접 인근 캠퍼스로 픽업해야 하는 경우가 생길 수 있습니다. 또한 80점 턱걸이로 개념을 대충 건너뛴 학생들은 고교 진학 후 Algebra 2에서 급격히 성적이 떨어지는 경우가 많으므로, 월반 전 객관적인 개념 완성도 진단이 필수입니다.',
+                },
+                showDiagnosticPdf: true,
+            },
+            {
+                heading: '3. 고등학교 진학 후 전략: AP 트랙 vs IB 트랙 (최신 변화 반영)',
+                body: [
+                    '중학교 8학년까지 Algebra 1 또는 Geometry를 안정적으로 마친 학생들은 Vandegrift HS, Vista Ridge HS, Rouse HS, Cedar Park HS, Leander HS 등 LISD 고등학교에 진학해 본격적인 대학 입시용 수학 로드맵을 밟게 됩니다.',
+                ],
+                bullets: [
+                    'Pathway 2 기준 (8학년 Algebra 1 완료): 9학년 Geometry → 10학년 Algebra 2 → 11학년 Precalculus → 12학년 AP Calculus AB/BC 또는 AP Statistics',
+                    'Pathway 3 기준 (8학년 Geometry 완료): 9학년 Algebra 2 → 10학년 Precalculus → 11학년 AP Calculus BC → 12학년 Multivariable Calculus / AP Statistics 등 심화 확장',
+                ],
+                subBlock: {
+                    title: '주목해야 할 LISD 최신 정책 변화: IB 프로그램 통합',
+                    body: '그동안 Vandegrift HS와 Leander HS 두 곳에서 운영되던 **IB Diploma 프로그램이 2027년 가을을 기점으로 Leander HS 단일 캠퍼스로 완전 통합**됩니다. Vandegrift HS 등 시더파크·포포인트 지역 고교 진학을 앞둔 가정이라면, 이제 학교 내 IB 수학(AA/AI) 대신 **AP Calculus BC · AP Statistics 중심의 AP 트랙**을 기준으로 중학교 시절부터 선행 속도와 내신 전략을 설계하는 것이 훨씬 현실적입니다.',
+                },
+            },
+            {
+                heading: '4. 리앤더·시더파크 학부모들이 자주 묻는 질문과 학습 방향',
+                body: [
+                    '리앤더(LISD) 중·고교 수학은 계산기(TI-84 등) 활용 비중이 높고, 단순 연산보다 실생활 응용 및 서술형 문제 비중이 큰 편입니다. 문제는 시더파크·리앤더 지역에 이러한 학군 특성을 이해하고 **대수·기하의 본질적인 원리부터 고교 AP까지 체계적으로 잡아줄 수 있는 전문 수학 학원 옵션이 매우 부족**하다는 점입니다.',
+                    '이로 인해 초등·중등 저학년 때는 온라인 독학이나 단순 연산 위주의 문제풀이 학원에 의존하다가, Algebra 1과 Algebra 2에 진입하면서 갑자기 개념 구멍이 드러나 당황하는 사례가 적지 않습니다.',
+                ],
+                callout: {
+                    title: '원리 중심 이중 언어(Bilingual) 수업의 힘',
+                    content:
+                        'PRISMMath에서는 영어로 LISD 정규 교과와 응용 문제를 완벽히 소화하되, 학생들이 막히기 쉬운 추상적 개념과 증명 원리는 한국어로 명확히 짚어줍니다. 단순 공식 암기가 아니라 "왜 이 식이 성립하는가"를 이해하는 진짜 수학 실력을 만들어, 중학교 월반부터 고교 AP Calculus BC까지 흔들리지 않는 기반을 세워드립니다.',
+                },
+            },
+        ],
+        cta: {
+            title: '우리 아이의 LISD Pathway 배치나 Exam for Acceleration(EA) 준비 여부가 궁금하신가요? Dr. Young Ryu와 1:1로 진단해 보세요.',
+            description:
+                '리앤더·시더파크에서 차로 15~20분 거리인 Northwest Austin(Spicewood/Westwood 인근)에서 LISD 수학 트랙 배치, 월반 대비, 고교 AP·IB 전략까지 한국어로 편하게 상담받으실 수 있습니다.',
+        },
     },
 ];
 

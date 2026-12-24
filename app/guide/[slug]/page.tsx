@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import GuideCta from '@/components/GuideCta';
+import DiagnosticPdfBanner from '@/components/DiagnosticPdfBanner';
 import {
     guideArticles,
     getGuideArticleBySlug,
@@ -18,6 +19,20 @@ const categoryBadgeStyles: Record<GuideCategory, string> = {
     '미국 입시': 'bg-slate-100 text-slate-700 border-slate-200',
     '경시대회': 'bg-cyan-50 text-cyan-800 border-cyan-100',
 };
+
+function renderInlineText(text: string) {
+    const parts = text.split(/(\*\*[^*]+\*\*)/g);
+    return parts.map((part, index) => {
+        if (part.startsWith('**') && part.endsWith('**')) {
+            return (
+                <strong key={index} className="font-bold text-primary">
+                    {part.slice(2, -2)}
+                </strong>
+            );
+        }
+        return part;
+    });
+}
 
 interface GuideArticlePageProps {
     params: Promise<{ slug: string }>;
@@ -59,7 +74,7 @@ export async function generateMetadata({
             type: 'article',
             publishedTime: article.publishedAt,
             authors: ['Dr. Young Ryu'],
-            section: article.category,
+            section: article.tag ?? article.category,
             images: [
                 {
                     url: '/hero-prism-white.png',
@@ -136,7 +151,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                             <span
                                 className={`inline-flex items-center text-xs font-bold px-3 py-1 rounded-md border ${categoryBadgeStyles[article.category]}`}
                             >
-                                {article.category}
+                                {article.tag ?? article.category}
                             </span>
                         </div>
 
@@ -178,7 +193,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                             key={pIdx}
                                             className="text-base sm:text-[17px] text-slate-700 leading-[1.85] break-keep"
                                         >
-                                            {paragraph}
+                                            {renderInlineText(paragraph)}
                                         </p>
                                     ))}
                                 </div>
@@ -188,7 +203,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                     <ul className="space-y-3.5 pt-1 pl-1">
                                         {section.bullets.map((bullet, bIdx) => {
                                             const colonIndex = bullet.indexOf(':');
-                                            const hasLead = colonIndex > 0 && colonIndex < 30;
+                                            const hasLead = colonIndex > 0 && colonIndex < 45;
                                             const lead = hasLead ? bullet.slice(0, colonIndex + 1) : null;
                                             const rest = hasLead ? bullet.slice(colonIndex + 1) : bullet;
 
@@ -204,7 +219,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                                                 {lead}
                                                             </strong>
                                                         )}
-                                                        {rest}
+                                                        {renderInlineText(rest)}
                                                     </span>
                                                 </li>
                                             );
@@ -212,11 +227,23 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                     </ul>
                                 )}
 
+                                {/* Sub-heading Note Block */}
+                                {section.subBlock && (
+                                    <div className="pt-2 space-y-2.5">
+                                        <h3 className="text-base sm:text-lg font-bold text-primary leading-snug break-keep">
+                                            {section.subBlock.title}
+                                        </h3>
+                                        <p className="text-base sm:text-[17px] text-slate-700 leading-[1.85] break-keep">
+                                            {renderInlineText(section.subBlock.body)}
+                                        </p>
+                                    </div>
+                                )}
+
                                 {/* Comparison Table */}
                                 {section.table && (
                                     <div className="my-6 overflow-hidden rounded-xl border border-slate-200 shadow-2xs">
                                         <div className="overflow-x-auto">
-                                            <table className="w-full text-left border-collapse min-w-[540px]">
+                                            <table className="w-full text-left border-collapse min-w-[600px]">
                                                 <thead>
                                                     <tr className="bg-primary text-white">
                                                         {section.table.headers.map((header, hIdx) => (
@@ -270,16 +297,24 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                             </div>
                                         )}
                                         <p className="text-sm sm:text-[15px] text-slate-700 leading-[1.8] break-keep">
-                                            {section.callout.content}
+                                            {renderInlineText(section.callout.content)}
                                         </p>
                                     </div>
+                                )}
+
+                                {/* Free Diagnostic PDF Banner (shown right after CBE/EA sections) */}
+                                {section.showDiagnosticPdf && (
+                                    <DiagnosticPdfBanner className="mt-8" />
                                 )}
                             </section>
                         ))}
                     </div>
 
                     {/* Consultation CTA Box */}
-                    <GuideCta />
+                    <GuideCta
+                        title={article.cta?.title}
+                        description={article.cta?.description}
+                    />
 
                     {/* Related Articles */}
                     {relatedArticles.length > 0 && (
@@ -298,7 +333,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                             <span
                                                 className={`inline-block text-[11px] font-bold px-2 py-0.5 rounded border mb-2 ${categoryBadgeStyles[rel.category]}`}
                                             >
-                                                {rel.category}
+                                                {rel.tag ?? rel.category}
                                             </span>
                                             <h4 className="text-sm sm:text-base font-bold text-primary group-hover:text-accent-text transition-colors leading-snug break-keep">
                                                 {rel.title}

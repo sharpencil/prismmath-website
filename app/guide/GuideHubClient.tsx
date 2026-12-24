@@ -91,7 +91,7 @@ export default function GuideHubClient({ articles }: GuideHubClientProps) {
                                         <span
                                             className={`inline-flex items-center text-xs font-bold px-2.5 py-1 rounded-md border ${categoryBadgeStyles[article.category]}`}
                                         >
-                                            {article.category}
+                                            {article.tag ?? article.category}
                                         </span>
                                         <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-400">
                                             <Clock className="w-3.5 h-3.5" />
