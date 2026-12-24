@@ -54,6 +54,9 @@ export default function Footer() {
                                 <Link href="/korean" className="text-slate-400 hover:text-accent transition-colors">한국어</Link>
                             </li>
                             <li>
+                                <Link href="/guide" className="text-slate-400 hover:text-accent transition-colors">오스틴 교육 가이드 (KR)</Link>
+                            </li>
+                            <li>
                                 <Link href="/contact" className="text-accent font-bold hover:text-white transition-colors">Get Started</Link>
                             </li>
                         </ul>

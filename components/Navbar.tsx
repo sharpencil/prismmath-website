@@ -1,16 +1,23 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
+import { Menu, X, ChevronDown } from 'lucide-react';
 
 import { twMerge } from 'tailwind-merge';
+
+const koreanSubLinks = [
+    { name: '학원 소개', href: '/korean' },
+    { name: '오스틴 교육 가이드', href: '/guide' },
+];
 
 export default function Navbar() {
     const { scrollY } = useScroll();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isKoreanDropdownOpen, setIsKoreanDropdownOpen] = useState(false);
+    const dropdownRef = useRef<HTMLDivElement>(null);
 
     useMotionValueEvent(scrollY, "change", (latest) => {
         if (latest > 50) {
@@ -20,13 +27,31 @@ export default function Navbar() {
         }
     });
 
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+                setIsKoreanDropdownOpen(false);
+            }
+        };
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setIsKoreanDropdownOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, []);
+
     const navLinks = [
         { name: 'Home', href: '/' },
         { name: 'Programs', href: '/programs' },
         { name: 'Current Classes', href: '/current-classes' },
         { name: 'About Us', href: '/about' },
         { name: 'Investment', href: '/investment' },
-        { name: '한국어', href: '/korean' },
     ];
 
     return (
@@ -67,6 +92,59 @@ export default function Navbar() {
                             {link.name}
                         </Link>
                     ))}
+
+                    {/* 한국어 Dropdown Menu */}
+                    <div
+                        ref={dropdownRef}
+                        className="relative"
+                        onMouseEnter={() => setIsKoreanDropdownOpen(true)}
+                        onMouseLeave={() => setIsKoreanDropdownOpen(false)}
+                    >
+                        <button
+                            type="button"
+                            onClick={() => setIsKoreanDropdownOpen((prev) => !prev)}
+                            aria-expanded={isKoreanDropdownOpen}
+                            aria-haspopup="menu"
+                            className="inline-flex items-center gap-1 text-primary/80 hover:text-accent-text transition-colors font-medium py-1 cursor-pointer"
+                        >
+                            <span>한국어</span>
+                            <ChevronDown
+                                size={16}
+                                className={twMerge(
+                                    'transition-transform duration-200',
+                                    isKoreanDropdownOpen && 'rotate-180 text-accent-text'
+                                )}
+                            />
+                        </button>
+
+                        <AnimatePresence>
+                            {isKoreanDropdownOpen && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 6 }}
+                                    transition={{ duration: 0.16 }}
+                                    role="menu"
+                                    className="absolute right-0 top-full pt-2 w-48 z-50"
+                                >
+                                    <div className="bg-white rounded-xl shadow-lg border border-slate-200/90 py-2 overflow-hidden">
+                                        {koreanSubLinks.map((sub) => (
+                                            <Link
+                                                key={sub.href}
+                                                href={sub.href}
+                                                role="menuitem"
+                                                onClick={() => setIsKoreanDropdownOpen(false)}
+                                                className="block px-4 py-2.5 text-sm font-medium text-primary/85 hover:text-accent-text hover:bg-blue-50/70 transition-colors"
+                                            >
+                                                {sub.name}
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+
                     <Link
                         href="/contact"
                         className="px-6 py-2.5 bg-accent text-primary font-bold rounded-full shadow-[0_4px_14px_0_rgba(0,229,255,0.39)] hover:shadow-[0_6px_20px_rgba(0,229,255,0.23)] hover:scale-105 transition-all duration-200"
@@ -79,6 +157,7 @@ export default function Navbar() {
                 <button
                     className="md:hidden text-primary"
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    aria-label="Toggle Menu"
                 >
                     {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
@@ -90,9 +169,9 @@ export default function Navbar() {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="md:hidden bg-white border-t border-gray-100"
+                    className="md:hidden bg-white border-t border-gray-100 shadow-lg"
                 >
-                    <div className="px-6 py-4 flex flex-col space-y-4">
+                    <div className="px-6 py-4 flex flex-col space-y-3">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.name}
@@ -103,9 +182,30 @@ export default function Navbar() {
                                 {link.name}
                             </Link>
                         ))}
+
+                        {/* Mobile 한국어 Submenu */}
+                        <div className="py-1">
+                            <div className="text-primary font-semibold py-1.5 flex items-center gap-1.5">
+                                <span>한국어</span>
+                                <ChevronDown size={15} className="text-primary/60" />
+                            </div>
+                            <div className="ml-2 pl-4 border-l-2 border-blue-100 flex flex-col space-y-1 mt-1">
+                                {koreanSubLinks.map((sub) => (
+                                    <Link
+                                        key={sub.href}
+                                        href={sub.href}
+                                        className="text-primary/80 hover:text-accent-text text-sm font-medium py-2 transition-colors"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                    >
+                                        {sub.name}
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+
                         <Link
                             href="/contact"
-                            className="w-full text-center px-6 py-3 bg-accent text-primary font-bold rounded-full"
+                            className="w-full text-center px-6 py-3 bg-accent text-primary font-bold rounded-full mt-2"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
                             Get Started

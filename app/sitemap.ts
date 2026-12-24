@@ -1,7 +1,15 @@
 import { MetadataRoute } from 'next'
+import { guideArticles } from '@/data/guideArticles'
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://prismmath.com'
+
+    const guideEntries: MetadataRoute.Sitemap = guideArticles.map((article) => ({
+        url: `${baseUrl}/guide/${article.slug}`,
+        lastModified: new Date(article.publishedAt),
+        changeFrequency: 'monthly',
+        priority: 0.85,
+    }))
 
     return [
         {
@@ -22,6 +30,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'weekly',
             priority: 0.9,
         },
+        {
+            url: `${baseUrl}/investment`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
+            url: `${baseUrl}/korean`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.9,
+        },
+        {
+            url: `${baseUrl}/guide`,
+            lastModified: new Date(),
+            changeFrequency: 'weekly',
+            priority: 0.9,
+        },
+        ...guideEntries,
         {
             url: `${baseUrl}/programs/professional-elite`,
             lastModified: new Date(),

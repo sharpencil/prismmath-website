@@ -14,6 +14,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://prismmath.com"),
   title: "PrismMath Academy | PhD-Led University-Track Math in Austin",
   description: "Austin’s premier math academy for the top 25%. Directed by Dr. Young Ryu (PhD), we replace rote memorization with engineering logic and first-principles thinking.",
 };

@@ -1,0 +1,239 @@
+export type GuideCategory =
+    | '학군/수학 트랙'
+    | '진도 비교'
+    | '귀국 대비'
+    | '미국 입시'
+    | '경시대회';
+
+export const GUIDE_CATEGORIES: readonly GuideCategory[] = [
+    '학군/수학 트랙',
+    '진도 비교',
+    '귀국 대비',
+    '미국 입시',
+    '경시대회',
+] as const;
+
+export interface GuideTable {
+    headers: string[];
+    rows: string[][];
+    caption?: string;
+}
+
+export interface GuideCallout {
+    title?: string;
+    content: string;
+}
+
+export interface GuideSection {
+    heading: string;
+    body: string[];
+    bullets?: string[];
+    table?: GuideTable;
+    callout?: GuideCallout;
+}
+
+export interface GuideArticle {
+    slug: string;
+    category: GuideCategory;
+    title: string;
+    summary: string;
+    publishedAt: string;
+    readTime: string;
+    sections: GuideSection[];
+}
+
+export const guideArticles: GuideArticle[] = [
+    {
+        slug: 'austin-math-tracks',
+        category: '학군/수학 트랙',
+        title: '오스틴 북부 학군(RRISD · LISD) 수학 트랙 완벽 해부',
+        summary:
+            'Westwood·McNeil(RRISD)과 Vandegrift(LISD) 진학을 앞둔 가정을 위해 중등 Accelerated·TAG 수학 배치부터 CBE 월반 전략까지 핵심만 정리했습니다.',
+        publishedAt: '2026-12-20',
+        readTime: '6분',
+        sections: [
+            {
+                heading: '1. 오스틴 북부 학군, 왜 6학년 배치가 고교 4년을 좌우할까?',
+                body: [
+                    '오스틴 북서부 및 테일러 인근 주재원 가정들이 가장 많이 선호하는 Round Rock ISD(RRISD: Spicewood Elem → Canyon Vista MS → Westwood HS / Pearson Ranch MS → McNeil HS)와 Leander ISD(LISD: Vandegrift HS 학군)는 중학교 입학 시점부터 수학 트랙이 세분화됩니다.',
+                    '한국과 달리 미국 공립학군은 학년과 무관하게 "어떤 선수 과목(Prerequisite)을 이수했는가"에 따라 고등학교 AP Calculus BC, AP Statistics, 심지어 대학 수준 Multivariable Calculus 수강 가능 여부가 결정됩니다.',
+                ],
+                callout: {
+                    title: '핵심 체크포인트',
+                    content:
+                        '11학년 전에 AP Calculus AB/BC를 안정적으로 진입하려면 중학교 8학년까지 Algebra 1(이상적으로는 Geometry까지)을 완료하는 것이 RRISD·LISD 상위권 학생들의 표준 로드맵입니다.',
+                },
+            },
+            {
+                heading: '2. RRISD · LISD 중등~고등 수학 트랙 한눈에 보기',
+                body: [
+                    '학군마다 명칭은 조금씩 다르지만(Advanced, Accelerated, Compacted 등) 실제 진도 구조는 크게 일반(On-Level), 1년 선행(Advanced/Accelerated), 2년 선행(Double-Accelerated / CBE 활용)의 세 가지 흐름으로 나뉩니다.',
+                ],
+                table: {
+                    caption: 'RRISD · LISD 기준 대표적인 수학 트랙 경로 비교',
+                    headers: ['학년', '일반 트랙 (On-Level)', '1년 선행 (Accelerated)', '2년 선행 (최상위 STEM)'],
+                    rows: [
+                        ['6학년', 'Math 6', 'Advanced Math 6 (6+7 일부)', 'Math 7/8 압축 (CBE 활용)'],
+                        ['7학년', 'Math 7', 'Advanced Math 7 (Pre-Algebra)', 'Algebra 1 (고교 학점)'],
+                        ['8학년', 'Math 8 (Pre-Algebra)', 'Algebra 1 (고교 학점)', 'Geometry Honors'],
+                        ['9학년', 'Algebra 1', 'Geometry Honors', 'Algebra 2 Honors'],
+                        ['10학년', 'Geometry', 'Algebra 2 Honors', 'Precalculus Honors'],
+                        ['11학년', 'Algebra 2', 'Precalculus Honors', 'AP Calculus BC / AB'],
+                        ['12학년', 'Precalculus / Stats', 'AP Calculus AB / BC', 'Multivariable Calc / AP Stats'],
+                    ],
+                },
+            },
+            {
+                heading: '3. 전입생이 가장 많이 놓치는 변수: CBE(Credit-by-Exam)',
+                body: [
+                    '한국에서 오스틴으로 중도에 전입한 초등 고학년~중학생의 경우, 실제 수학 실력은 충분함에도 미국 학교 성적 기록이 없어 On-Level 반에 배치되는 사례가 매우 많습니다.',
+                    '이때 활용할 수 있는 공식 제도가 바로 교육청 주관 Credit-by-Exam(CBE)입니다. 보통 80점 이상(학군·과목에 따라 무이수 시험 기준 80% 또는 90% 기준 적용)을 통과하면 해당 학년 수학을 건너뛰고 상위 트랙으로 진입할 수 있습니다.',
+                ],
+                bullets: [
+                    '시험 일정: RRISD·LISD 모두 연 2~4회(주로 여름·가을·봄) 정기 신청 기간을 운영하므로 최소 2~3개월 전 카운슬러 확인이 필수입니다.',
+                    '출제 범위: 텍사스 주 교육과정(TEKS) 기반이며, 한국 교과에서는 다루지 않는 금융 수학(Personal Financial Literacy), 박스플롯(Box Plot), 통계적 표본 추출 용어 등이 포함되어 있어 사전 대비가 필요합니다.',
+                    '고교 학점 과목 주의: Algebra 1이나 Geometry처럼 고등학교 GPA에 반영되는 과목은 단순 통과보다 "탄탄한 개념 완성 후 90% 이상 고득점"을 목표로 준비해야 이후 Honors 내신에서 흔들리지 않습니다.',
+                ],
+                callout: {
+                    title: 'Dr. Ryu의 조언',
+                    content:
+                        '무조건 빠른 월반이 정답은 아닙니다. 특히 Westwood나 Vandegrift 고교의 Honors Algebra 2와 Precalculus는 시험 난이도와 증명 요구 수준이 매우 높기 때문에, 속도(Acceleration)보다 대수적 구조 이해(Conceptual Depth)가 먼저 점검되어야 합니다.',
+                },
+            },
+        ],
+    },
+    {
+        slug: 'korea-vs-us-math',
+        category: '진도 비교',
+        title: '한국 vs 미국 수학 커리큘럼 한눈에 비교하기 (초등~고등)',
+        summary:
+            '같은 학년이라도 배우는 순서와 깊이가 완전히 다른 한국(2022 개정)과 미국(TEKS·AP) 수학의 핵심 차이를 초등·중등·고등 단계별로 정리했습니다.',
+        publishedAt: '2026-12-20',
+        readTime: '5분',
+        sections: [
+            {
+                heading: '1. 나선형(Spiral) vs 모듈형(Block): 근본적인 구조 차이',
+                body: [
+                    '한국 수학은 중학교 1~3학년 동안 대수·기하·함수·확률통계를 매 학년마다 조금씩 심화하며 반복하는 나선형(Spiral) 구조입니다.',
+                    '반면 미국 중·고등학교 수학은 Algebra 1 → Geometry → Algebra 2 → Precalculus → Calculus처럼 1년 단위로 한 영역을 집중적으로 파고드는 모듈형(Block) 구조를 따릅니다. 이 구조 차이 때문에 전입 직후 "어떤 단원은 너무 쉽고, 어떤 단원은 갑자기 낯선" 현상이 발생합니다.',
+                ],
+            },
+            {
+                heading: '2. 초등~고등 학년별 진도 매핑표',
+                body: [
+                    '아래 표는 한국 교육과정과 오스틴 지역 미국 공립학교(1년 선행 Accelerated 기준)의 핵심 개념 매핑입니다. 자녀의 현재 학년에서 어느 영역에 공백(Gap)이 생기기 쉬운지 확인해 보세요.',
+                ],
+                table: {
+                    caption: '한국 교과과정 vs 미국(텍사스 TEKS · Honors/AP) 핵심 진도 비교',
+                    headers: ['단계', '한국 수학 핵심 영역', '미국 수학 핵심 영역 (Accelerated 기준)', '주요 갭(Gap) 포인트'],
+                    rows: [
+                        [
+                            '초등 (한 4~6 / 미 4~5)',
+                            '분수·소수 사칙연산, 비와 비율, 입체도형, 원의 넓이',
+                            '정수 연산, 비율·비례식, 기초 좌표평면, 기초 통계(평균·중앙값·사분위수)',
+                            '한국은 연산 정확도와 문장제 강점, 미국은 데이터 해석·영문 워드프러블럼 비중 높음',
+                        ],
+                        [
+                            '중등 (한 중1~3 / 미 6~8)',
+                            '일차·이차방정식, 연립방정식, 일차·이차함수, 피타고라스·삼각비·원',
+                            'Pre-Algebra → Algebra 1 (일차·이차·지수함수 집중 · 2년 선행 시 8학년 Geometry)',
+                            '미국 Algebra 1에서 지수함수·다항식 인수분해가 조기 등장; 반대로 평면기하는 Geometry에서 한꺼번에 학습',
+                        ],
+                        [
+                            '고등 (한 고1~3 / 미 9~12)',
+                            '공통수학1·2, 대수, 미적분Ⅰ·Ⅱ, 확률과 통계, 기하',
+                            'Geometry Honors → Algebra 2 → Precalculus (삼각함수·벡터·극좌표) → AP Calculus AB/BC, AP Stats',
+                            '미국 고교는 공학용 계산기(TI-84/Desmos) 활용과 실생활 모델링·서술형 논증(FRQ) 비중이 매우 높음',
+                        ],
+                    ],
+                },
+            },
+            {
+                heading: '3. 한국 학생들이 미국 수학에서 의외로 고전하는 3가지 영역',
+                body: [
+                    '한국에서 수학 상위권이었던 학생들도 오스틴 명문 학군 Honors 반에 들어가면 첫 학기에 예상치 못한 감점을 겪곤 합니다. 대부분 계산 실력이 아니라 "평가 방식의 차이"에서 비롯됩니다.',
+                ],
+                bullets: [
+                    '기하 증명(Two-Column & Paragraph Proofs): 한국 중등 기하는 각도·길이 계산 비중이 큰 반면, 미국 Geometry Honors는 공리·정리(Postulates & Theorems)를 근거로 단계별 논리 증명을 영어로 서술해야 합니다.',
+                    '함수 그래프와 매개변수·극좌표 모델링: Precalculus와 AP Calculus에서는 손계산보다 도함수의 기하학적 의미, 그래프 변화율 해석, 물리·공학 문맥에서의 모델링 해석 능력을 요구합니다.',
+                    '수학 용어 및 문장제 독해: 단순 영어 회화 실력과 수학적 어휘(domain, asymptote, rate of change, conditional probability 등)는 별개이므로, 개념을 영문 원어와 논리 구조로 함께 익혀야 합니다.',
+                ],
+                callout: {
+                    title: '가장 이상적인 학습 방향',
+                    content:
+                        '한국 수학의 강점인 탄탄한 대수 연산력 위에 미국 Honors·AP가 요구하는 "원리 기반 증명(First-Principle Derivation)"과 "그래프·모델링 해석력"을 결합하면, 미국 내신 최상위와 경시대회(AMC) 모두에서 압도적인 우위를 점할 수 있습니다.',
+                },
+            },
+        ],
+    },
+    {
+        slug: 'return-to-korea-math',
+        category: '귀국 대비',
+        title: '3~4년 후 한국 귀국 예정 주재원 자녀의 수학 방어선',
+        summary:
+            '삼성·테일러 및 오스틴 주재원 가정이 3~4년 체류 후 한국으로 복귀할 때, 학년 공백 없이 한국 중·고등 수학에 연착륙하기 위한 현실적인 방어 전략을 안내합니다.',
+        publishedAt: '2026-12-20',
+        readTime: '6분',
+        sections: [
+            {
+                heading: '1. 귀국 후 가장 흔한 시행착오: "미국에서 A였는데 한국 학원 레벨테스트에서 충격"',
+                body: [
+                    '오스틴과 테일러 지역 주재원 학부모님들께서 상담 시 가장 많이 걱정하시는 주제입니다. 미국 학교에서 줄곧 95~100점(A)을 받던 학생도, 귀국 후 한국 중·고등 내신, 특목·자사고 대비반, 혹은 3년 특례(재외국민 특별전형) 입시 준비반 시험지를 받아 들면 시간 부족과 문제 유형의 낯섦에 당황하는 경우가 적지 않습니다.',
+                    '그 원인은 아이의 머리가 나빠서가 아니라, 미국 공립학교의 표준 진도 속도와 계산 밀도가 한국 입시 수학의 요구 수준과 다르기 때문입니다.',
+                ],
+                callout: {
+                    title: '주재원 가정의 2가지 목표를 동시에 지키는 원칙',
+                    content:
+                        '체류 기간 동안 미국 학교 GPA(내신)를 최상위로 유지하면서도, 귀국 시점의 한국 학년 진도와 "연산·논리 밀도"가 뒤처지지 않도록 학년별 최소 방어선을 설정해야 합니다.',
+                },
+            },
+            {
+                heading: '2. 귀국 시점별 최소 수학 방어선 로드맵',
+                body: [
+                    '3~4년 뒤 귀국 시 자녀가 한국 학교의 어느 학년으로 편입하게 되는지에 따라, 오스틴 체류 중 반드시 확보해 두어야 할 핵심 마일스톤이 달라집니다.',
+                ],
+                table: {
+                    caption: '귀국 예상 학년별 미국 체류 중 필수 수학 방어선',
+                    headers: ['귀국 시 한국 학년', '미국 체류 중 핵심 목표', '한국 복귀 대비 보완 포인트'],
+                    rows: [
+                        [
+                            '초등 5~6학년 귀국',
+                            '분수·소수 연산 완성 + 싱가포르 수학(Dimensions 등) 기반 문장제 사고력',
+                            '한국 초등 심화(최상위급) 연산 정확도 및 비례식·도형 감각 유지',
+                        ],
+                        [
+                            '중학교 1~2학년 귀국',
+                            '미국 Pre-Algebra ~ Algebra 1 완료 (중1~중3 대수 핵심 선행)',
+                            '한국 중등 방정식·부등식·일차함수 서술형 및 도형(합동·닮음) 빈틈 보완',
+                        ],
+                        [
+                            '중학교 3학년~고1 귀국',
+                            'Algebra 1 · Geometry · Algebra 2까지 구조적 완성',
+                            '한국 공통수학(다항식·복소수·이차함수·도형의 방정식) 심화 문제풀이 적응 + 시간 내 연산 훈련',
+                        ],
+                    ],
+                },
+            },
+            {
+                heading: '3. 한국 문제집 "양치기"보다 중요한 3가지 귀국 대비 전략',
+                body: [
+                    '많은 가정에서 불안감 때문에 한국 개념서와 문제집을 잔뜩 가져와 아이 혼자 풀게 하지만, 원리 이해 없이 기계적으로 문제만 푸는 방식은 미국 학교 공부와 충돌하며 아이의 수학 흥미까지 떨어뜨리기 쉽습니다.',
+                ],
+                bullets: [
+                    '미국 학교 진도와 한국 핵심 단원을 통합 설계하기: 예를 들어 미국에서 Algebra 1을 배울 때, 한국 중3~공통수학1 수준의 인수분해·이차방정식·이차함수 응용까지 한 번에 연결해 깊이를 끌어올리면 이중 부담이 사라집니다.',
+                    '계산기 의존도 관리하기: 미국 학교에서는 중등부터 계산기를 허용하는 경우가 많지만, 한국 시험은 100% 손계산과 식 변형 속도를 요구합니다. 주 1회 이상 계산기 없이 대수식 변형과 증명 과정을 끝까지 써 내려가는 훈련이 필수입니다.',
+                    '귀국 1년 전 집중 브릿지(Bridge) 플랜 가동: 귀국이 확정되는 1년 전부터는 한국 교육과정의 빈틈 영역(예: 경우의 수·순열과 조합, 원의 성질, 도형의 방정식)을 진단하고 한국어 수학 용어와 킬러 문항 독해에 점진적으로 적응시켜야 합니다.',
+                ],
+                callout: {
+                    title: '이중 언어(Bilingual) 원리 수업의 장점',
+                    content:
+                        'PRISMMath에서는 영어로 미국 학교 정규 교과와 원리를 완벽히 소화하되, 추상적인 개념과 한국 교과 연계 포인트는 한국어로 정확히 짚어줍니다. 미국 정착과 한국 귀국, 어느 쪽으로 진로가 결정되더라도 흔들리지 않는 "진짜 수학 실력"을 만드는 것이 핵심입니다.',
+                },
+            },
+        ],
+    },
+];
+
+export function getGuideArticleBySlug(slug: string): GuideArticle | undefined {
+    return guideArticles.find((article) => article.slug === slug);
+}
