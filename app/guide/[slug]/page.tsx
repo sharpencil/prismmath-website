@@ -11,7 +11,7 @@ import {
     getGuideArticleBySlug,
     type GuideCategory,
 } from '@/data/guideArticles';
-import { ArrowLeft, Calendar, Clock, Lightbulb, ArrowRight } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, Lightbulb, ArrowRight, CheckCircle2, Info } from 'lucide-react';
 
 const categoryBadgeStyles: Record<GuideCategory, string> = {
     '학군/수학 트랙': 'bg-blue-50 text-blue-700 border-blue-100',
@@ -22,13 +22,20 @@ const categoryBadgeStyles: Record<GuideCategory, string> = {
 };
 
 function renderInlineText(text: string) {
-    const parts = text.split(/(\*\*[^*]+\*\*)/g);
+    const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
     return parts.map((part, index) => {
         if (part.startsWith('**') && part.endsWith('**')) {
             return (
-                <strong key={index} className="font-bold text-primary">
+                <strong key={index} className="font-bold text-[#07223F]">
                     {part.slice(2, -2)}
                 </strong>
+            );
+        }
+        if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+            return (
+                <em key={index} className="italic text-slate-600">
+                    {part.slice(1, -1)}
+                </em>
             );
         }
         return part;
@@ -104,9 +111,11 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
         notFound();
     }
 
-    const relatedArticles = guideArticles
-        .filter((item) => item.slug !== article.slug)
-        .slice(0, 2);
+    const relatedArticles = article.relatedSlugs
+        ? article.relatedSlugs
+              .map((relSlug) => getGuideArticleBySlug(relSlug))
+              .filter((item): item is NonNullable<typeof item> => Boolean(item))
+        : guideArticles.filter((item) => item.slug !== article.slug).slice(0, 2);
 
     const articleJsonLd = {
         '@context': 'https://schema.org',
@@ -158,13 +167,15 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                             </span>
                         </div>
 
-                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary leading-tight tracking-tight mb-5 break-keep">
+                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#07223F] leading-tight tracking-tight mb-5 break-keep">
                             {article.title}
                         </h1>
 
-                        <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6 break-keep">
-                            {article.summary}
-                        </p>
+                        {!article.introParagraphs && (
+                            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6 break-keep">
+                                {article.summary}
+                            </p>
+                        )}
 
                         <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-500 font-medium">
                             <span className="inline-flex items-center gap-1.5">
@@ -181,32 +192,67 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                         </div>
                     </header>
 
+                    {/* Optional Multi-Paragraph Intro */}
+                    {article.introParagraphs && article.introParagraphs.length > 0 && (
+                        <div className="space-y-4 mb-12">
+                            {article.introParagraphs.map((paragraph, iIdx) => (
+                                <p
+                                    key={iIdx}
+                                    className="text-base sm:text-[17px] text-slate-700 leading-[1.85] break-keep"
+                                >
+                                    {renderInlineText(paragraph)}
+                                </p>
+                            ))}
+                        </div>
+                    )}
+
                     {/* Article Body Sections */}
                     <div className="space-y-12">
-                        {article.sections.map((section, idx) => (
-                            <section key={idx} className="space-y-5">
-                                <h2 className="text-xl sm:text-2xl font-bold text-primary leading-snug tracking-tight pt-2 break-keep">
-                                    {section.heading}
+                        {article.sections.map((section, idx) => {
+                            const isCalloutCard = section.variant === 'calloutCard';
+                            const isChecklistCard = section.variant === 'checklistCard';
+
+                            const sectionWrapperClass = isCalloutCard
+                                ? 'rounded-2xl bg-slate-50/90 border border-slate-200/90 border-l-4 border-l-[#07223F] p-6 sm:p-8 shadow-2xs space-y-5'
+                                : isChecklistCard
+                                  ? 'rounded-2xl bg-white border border-slate-200/90 border-t-4 border-t-[#63DDF4] p-6 sm:p-8 shadow-sm space-y-5'
+                                  : 'space-y-5';
+
+                            return (
+                            <section key={idx} className={sectionWrapperClass}>
+                                <h2 className="text-xl sm:text-2xl font-bold text-[#07223F] leading-snug tracking-tight pt-1 break-keep flex items-start gap-2.5">
+                                    {isCalloutCard && (
+                                        <Info className="w-5 h-5 text-[#0284C7] shrink-0 mt-1" />
+                                    )}
+                                    {isChecklistCard && (
+                                        <CheckCircle2 className="w-5 h-5 text-[#0284C7] shrink-0 mt-1" />
+                                    )}
+                                    <span>{section.heading}</span>
                                 </h2>
 
                                 {/* Body Paragraphs */}
-                                <div className="space-y-4">
-                                    {section.body.map((paragraph, pIdx) => (
-                                        <p
-                                            key={pIdx}
-                                            className="text-base sm:text-[17px] text-slate-700 leading-[1.85] break-keep"
-                                        >
-                                            {renderInlineText(paragraph)}
-                                        </p>
-                                    ))}
-                                </div>
+                                {section.body.length > 0 && (
+                                    <div className="space-y-4">
+                                        {section.body.map((paragraph, pIdx) => (
+                                            <p
+                                                key={pIdx}
+                                                className="text-base sm:text-[17px] text-slate-700 leading-[1.85] break-keep"
+                                            >
+                                                {renderInlineText(paragraph)}
+                                            </p>
+                                        ))}
+                                    </div>
+                                )}
 
                                 {/* Bullet List */}
                                 {section.bullets && section.bullets.length > 0 && (
                                     <ul className="space-y-3.5 pt-1 pl-1">
                                         {section.bullets.map((bullet, bIdx) => {
                                             const colonIndex = bullet.indexOf(':');
-                                            const hasLead = colonIndex > 0 && colonIndex < 45;
+                                            const hasLead =
+                                                !bullet.includes('**') &&
+                                                colonIndex > 0 &&
+                                                colonIndex < 45;
                                             const lead = hasLead ? bullet.slice(0, colonIndex + 1) : null;
                                             const rest = hasLead ? bullet.slice(colonIndex + 1) : bullet;
 
@@ -218,7 +264,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                                     <span className="w-1.5 h-1.5 rounded-full bg-accent-text shrink-0 mt-3" />
                                                     <span>
                                                         {lead && (
-                                                            <strong className="font-bold text-primary">
+                                                            <strong className="font-bold text-[#07223F]">
                                                                 {lead}
                                                             </strong>
                                                         )}
@@ -230,21 +276,67 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                     </ul>
                                 )}
 
+                                {/* Nested Bullet List */}
+                                {section.nestedBullets && section.nestedBullets.length > 0 && (
+                                    <ul className="space-y-4 pt-1 pl-1">
+                                        {section.nestedBullets.map((item, nbIdx) => (
+                                            <li key={nbIdx} className="space-y-2.5">
+                                                <div className="flex items-start gap-3 text-base text-slate-700 leading-[1.8] break-keep">
+                                                    <span className="w-2 h-2 rounded-full bg-[#63DDF4] ring-2 ring-[#07223F]/15 shrink-0 mt-2.5" />
+                                                    <span>{renderInlineText(item.text)}</span>
+                                                </div>
+                                                {item.subItems && item.subItems.length > 0 && (
+                                                    <ul className="ml-6 pl-4 border-l-2 border-[#63DDF4]/60 space-y-2">
+                                                        {item.subItems.map((sub, sIdx) => (
+                                                            <li
+                                                                key={sIdx}
+                                                                className="text-sm sm:text-[15px] text-slate-700 leading-[1.8] break-keep"
+                                                            >
+                                                                {renderInlineText(sub)}
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                )}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+
+                                {/* Numbered Checklist Items */}
+                                {section.checklist && section.checklist.length > 0 && (
+                                    <ol className="space-y-3.5 pt-1">
+                                        {section.checklist.map((item, cIdx) => (
+                                            <li
+                                                key={cIdx}
+                                                className="flex items-start gap-3.5 rounded-xl bg-slate-50/90 border border-slate-200/80 p-4 text-base text-slate-700 leading-[1.8] break-keep"
+                                            >
+                                                <span className="w-7 h-7 rounded-lg bg-[#07223F] text-[#63DDF4] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                                    {cIdx + 1}
+                                                </span>
+                                                <span>{renderInlineText(item)}</span>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                )}
+
                                 {/* Stage Roadmap Groups (Grade-level nested bullets) */}
                                 {section.stages && section.stages.length > 0 && (
                                     <div className="space-y-4 pt-1">
                                         {section.stages.map((stage, stIdx) => (
                                             <div
                                                 key={stIdx}
-                                                className="rounded-xl bg-slate-50/90 border border-slate-200/80 p-5 space-y-2.5"
+                                                className="rounded-xl bg-slate-50/90 border border-slate-200/80 p-5 sm:p-6 space-y-3"
                                             >
-                                                <h3 className="text-base font-bold text-primary leading-snug break-keep">
+                                                <h3 className="text-base sm:text-lg font-bold text-[#07223F] leading-snug break-keep">
                                                     {stage.title}
                                                 </h3>
-                                                <ul className="space-y-2 pl-1">
+                                                <ul className="space-y-2.5 pl-1">
                                                     {stage.items.map((item, iIdx) => {
                                                         const colonIndex = item.indexOf(':');
-                                                        const hasLead = colonIndex > 0 && colonIndex < 20;
+                                                        const hasLead =
+                                                            !item.includes('**') &&
+                                                            colonIndex > 0 &&
+                                                            colonIndex < 20;
                                                         const lead = hasLead ? item.slice(0, colonIndex + 1) : null;
                                                         const rest = hasLead ? item.slice(colonIndex + 1) : item;
 
@@ -256,7 +348,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                                                 <span className="w-1.5 h-1.5 rounded-full bg-accent-text shrink-0 mt-2.5" />
                                                                 <span>
                                                                     {lead && (
-                                                                        <strong className="font-bold text-primary">
+                                                                        <strong className="font-bold text-[#07223F]">
                                                                             {lead}
                                                                         </strong>
                                                                     )}
@@ -274,7 +366,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                 {/* Sub-heading Note Block */}
                                 {section.subBlock && (
                                     <div className="pt-2 space-y-2.5">
-                                        <h3 className="text-base sm:text-lg font-bold text-primary leading-snug break-keep">
+                                        <h3 className="text-base sm:text-lg font-bold text-[#07223F] leading-snug break-keep">
                                             {section.subBlock.title}
                                         </h3>
                                         <p className="text-base sm:text-[17px] text-slate-700 leading-[1.85] break-keep">
@@ -285,48 +377,55 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
 
                                 {/* Comparison Table */}
                                 {section.table && (
-                                    <div className="my-6 overflow-hidden rounded-xl border border-slate-200 shadow-2xs">
-                                        <div className="overflow-x-auto">
-                                            <table className="w-full text-left border-collapse min-w-[600px]">
-                                                <thead>
-                                                    <tr className="bg-primary text-white">
-                                                        {section.table.headers.map((header, hIdx) => (
-                                                            <th
-                                                                key={hIdx}
-                                                                className="py-3.5 px-4 text-xs sm:text-sm font-bold tracking-tight border-r border-white/10 last:border-r-0"
-                                                            >
-                                                                {header}
-                                                            </th>
-                                                        ))}
-                                                    </tr>
-                                                </thead>
-                                                <tbody className="divide-y divide-slate-200 bg-white">
-                                                    {section.table.rows.map((row, rIdx) => (
-                                                        <tr
-                                                            key={rIdx}
-                                                            className="odd:bg-white even:bg-slate-50/70"
-                                                        >
-                                                            {row.map((cell, cIdx) => (
-                                                                <td
-                                                                    key={cIdx}
-                                                                    className={`py-3.5 px-4 text-xs sm:text-sm leading-relaxed align-top border-r border-slate-100 last:border-r-0 break-keep ${
-                                                                        cIdx === 0
-                                                                            ? 'font-bold text-primary whitespace-nowrap'
-                                                                            : 'text-slate-700'
-                                                                    }`}
+                                    <div className="my-6 space-y-3">
+                                        <div className="overflow-hidden rounded-xl border border-slate-200 shadow-2xs">
+                                            <div className="overflow-x-auto">
+                                                <table className="w-full text-left border-collapse min-w-[680px]">
+                                                    <thead>
+                                                        <tr className="bg-[#07223F] text-white">
+                                                            {section.table.headers.map((header, hIdx) => (
+                                                                <th
+                                                                    key={hIdx}
+                                                                    className="py-3.5 px-4 text-xs sm:text-sm font-bold tracking-tight border-r border-white/10 last:border-r-0"
                                                                 >
-                                                                    {renderInlineText(cell)}
-                                                                </td>
+                                                                    {header}
+                                                                </th>
                                                             ))}
                                                         </tr>
-                                                    ))}
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                        {section.table.caption && (
-                                            <div className="bg-slate-50 px-4 py-2.5 text-xs text-slate-500 border-t border-slate-200">
-                                                * {section.table.caption}
+                                                    </thead>
+                                                    <tbody className="divide-y divide-slate-200 bg-white">
+                                                        {section.table.rows.map((row, rIdx) => (
+                                                            <tr
+                                                                key={rIdx}
+                                                                className="odd:bg-white even:bg-slate-50/70"
+                                                            >
+                                                                {row.map((cell, cIdx) => (
+                                                                    <td
+                                                                        key={cIdx}
+                                                                        className={`py-3.5 px-4 text-xs sm:text-sm leading-relaxed align-top border-r border-slate-100 last:border-r-0 break-keep ${
+                                                                            cIdx === 0
+                                                                                ? 'font-bold text-[#07223F] whitespace-nowrap'
+                                                                                : 'text-slate-700'
+                                                                        }`}
+                                                                    >
+                                                                        {renderInlineText(cell)}
+                                                                    </td>
+                                                                ))}
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
                                             </div>
+                                            {section.table.caption && (
+                                                <div className="bg-slate-50 px-4 py-2.5 text-xs text-slate-500 border-t border-slate-200">
+                                                    * {section.table.caption}
+                                                </div>
+                                            )}
+                                        </div>
+                                        {section.table.note && (
+                                            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed px-1 break-keep">
+                                                {renderInlineText(section.table.note)}
+                                            </p>
                                         )}
                                     </div>
                                 )}
@@ -335,7 +434,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                 {section.callout && (
                                     <div className="my-6 rounded-xl bg-blue-50/70 border border-blue-100 border-l-4 border-l-accent-text p-5 sm:p-6">
                                         {section.callout.title && (
-                                            <div className="flex items-center gap-2 text-sm font-bold text-primary mb-2">
+                                            <div className="flex items-center gap-2 text-sm font-bold text-[#07223F] mb-2">
                                                 <Lightbulb className="w-4 h-4 text-accent-text shrink-0" />
                                                 <span>{section.callout.title}</span>
                                             </div>
@@ -354,14 +453,17 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                     <DiagnosticPdfBanner className="mt-8" />
                                 )}
                             </section>
-                        ))}
+                            );
+                        })}
                     </div>
 
                     {/* Consultation CTA Box */}
                     <GuideCta
                         title={article.cta?.title}
                         description={article.cta?.description}
+                        buttonText={article.cta?.buttonText}
                         showResourceLinks={article.cta?.showResourceLinks}
+                        prominent={article.cta?.prominent}
                     />
 
                     {/* Related Articles */}

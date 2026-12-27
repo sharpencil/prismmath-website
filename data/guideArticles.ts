@@ -17,6 +17,7 @@ export interface GuideTable {
     headers: string[];
     rows: string[][];
     caption?: string;
+    note?: string;
 }
 
 export interface GuideCallout {
@@ -34,14 +35,22 @@ export interface GuideStageGroup {
     items: string[];
 }
 
+export interface GuideNestedBullet {
+    text: string;
+    subItems?: string[];
+}
+
 export interface GuideSection {
     heading: string;
     body: string[];
     bullets?: string[];
+    nestedBullets?: GuideNestedBullet[];
+    checklist?: string[];
     stages?: GuideStageGroup[];
     subBlock?: GuideSubBlock;
     table?: GuideTable;
     callout?: GuideCallout;
+    variant?: 'default' | 'calloutCard' | 'checklistCard';
     showDiagnosticPdf?: boolean;
     showMidCta?: boolean;
 }
@@ -49,7 +58,9 @@ export interface GuideSection {
 export interface GuideCtaContent {
     title: string;
     description: string;
+    buttonText?: string;
     showResourceLinks?: boolean;
+    prominent?: boolean;
 }
 
 export interface GuideArticle {
@@ -60,10 +71,12 @@ export interface GuideArticle {
     seoTitle?: string;
     seoDescription?: string;
     summary: string;
+    introParagraphs?: string[];
     publishedAt: string;
     readTime: string;
     sections: GuideSection[];
     cta?: GuideCtaContent;
+    relatedSlugs?: string[];
 }
 
 export const guideArticles: GuideArticle[] = [
@@ -126,6 +139,7 @@ export const guideArticles: GuideArticle[] = [
                 showDiagnosticPdf: true,
             },
         ],
+        relatedSlugs: ['lisd-rrisd-middle-school-math-track', 'lisd-math-pathways'],
     },
     {
         slug: 'korea-vs-us-math',
@@ -471,6 +485,145 @@ export const guideArticles: GuideArticle[] = [
             description:
                 'Northwest Austin(Spicewood/Westwood 인근)에서 학생의 현재 사고력 수준과 학교 트랙을 함께 분석해 가장 무리 없는 심화·경시 로드맵을 설계해 드립니다.',
         },
+    },
+    {
+        slug: 'lisd-rrisd-middle-school-math-track',
+        category: '학군/수학 트랙',
+        tag: 'RRISD·LISD 중등 트랙',
+        title: 'LISD·RRISD 중학교 수학 트랙 완벽 가이드: Advanced, Accel, TAG 무엇이 다를까?',
+        seoTitle: '오스틴 중학교 수학 트랙 가이드 (RRISD·LISD): TAG, Accel, Advanced 차이와 선택 시기 | PRISMMath',
+        seoDescription:
+            '1~2월 수강신청 시즌, RRISD(Accel 1·TAG Accel 2)와 LISD(Pathway 1·2·3) 중학교 수학 트랙 구조, TAG와 Advanced의 차이, 고등학교 AP Calculus 로드맵과 전환 골든타임을 정리합니다.',
+        summary:
+            '1~2월 수강신청 시즌, RRISD(Accel 1·TAG Accel 2)와 LISD(Pathway 1·2·3) 중학교 수학 트랙 구조, TAG와 Advanced의 차이, 고등학교 AP Calculus 로드맵과 전환 골든타임을 정리합니다.',
+        introParagraphs: [
+            '매년 1~2월이 되면 오스틴, 시더파크, 라운드락 지역(LISD·RRISD) 학부모님들의 가장 큰 고민은 단연 **다음 학년도 수강신청(Course Selection)**입니다. 특히 중학교(6~8학년) 수학 트랙을 어떻게 선택하느냐에 따라 고등학교 졸업 전 AP Calculus를 들을 수 있을지, 아니면 Precalculus에서 멈출지가 사실상 결정됩니다.',
+            '상담을 하다 보면 *"우리 아이가 TAG 반인데 Advanced와 다른가요?"*, *"6학년 때 중학교 과정을 다 끝낸다는데 괜찮을까요?"*처럼 학군별 명칭과 진도 체계를 헷갈려 하시는 경우가 많습니다. 오늘은 **RRISD와 LISD의 실제 공식 트랙 명칭**을 기준으로 3가지 진도 구조를 한눈에 정리하고, 트랙 변경 시 꼭 알아야 할 골든타임을 짚어드립니다.',
+        ],
+        publishedAt: '2026-12-27',
+        readTime: '6분',
+        sections: [
+            {
+                heading: '1. RRISD·LISD 중학교 수학 트랙 한눈에 보기',
+                body: [
+                    '두 학군 모두 명칭만 다를 뿐, 큰 틀에서는 **"언제 Algebra 1(대수학 1)을 시작하느냐"**에 따라 3가지 트랙으로 나뉩니다.',
+                ],
+                table: {
+                    headers: [
+                        '진도 구분',
+                        'RRISD 공식 명칭',
+                        'LISD 공식 명칭',
+                        '6학년',
+                        '7학년',
+                        '8학년',
+                        '고등학교 예상 최종 과정',
+                    ],
+                    rows: [
+                        [
+                            '**표준 진도**',
+                            'On-Level',
+                            'Pathway 1 (On-Level)',
+                            'Math 6',
+                            'Math 7',
+                            'Math 8',
+                            '9학년 Algebra 1 → 12학년 **Precalculus / AP Precalculus**',
+                        ],
+                        [
+                            '**1년 선행**',
+                            'Accel 1 / TAG Accel 1',
+                            'Pathway 2 (Advanced)',
+                            'Math 6/7 압축',
+                            'Math 7/8 압축',
+                            '**Algebra 1**',
+                            '9학년 Geometry → 12학년 **AP Calculus AB/BC**',
+                        ],
+                        [
+                            '**2년 선행**',
+                            'Accel 2 / TAG Accel 2',
+                            'Pathway 3',
+                            'Math 7/8 압축',
+                            '**Algebra 1**',
+                            '**Geometry**',
+                            '9학년 Algebra 2 → 11학년 **AP Calculus BC** / 12학년 AP Stats·Multivariable',
+                        ],
+                    ],
+                    note: '*참고: RRISD에서는 초등 5학년 TAG Math에서 이미 6학년 과정을 마치기 때문에, 중학교 진학 시 자연스럽게 6학년에 7·8학년 과정을 끝내는 TAG Accel 2로 배정됩니다. TAG가 아닌 학생도 6학년 수학 월반 시험(CBE/Exam for Acceleration)을 통과하면 동일한 2년 선행 트랙에 합류할 수 있습니다.*',
+                },
+            },
+            {
+                heading: '2. 많이 헷갈리는 핵심 개념: TAG vs. Advanced(Accel)',
+                variant: 'calloutCard',
+                body: ['학부모님들께서 가장 자주 혼동하시는 부분입니다.'],
+                nestedBullets: [
+                    {
+                        text: '**TAG(Talented and Gifted)**는 학군의 **영재 판별 자격**이고, **Accel 1·2(RRISD) / Pathway 2·3(LISD)**는 실제 **수학 진도 트랙**입니다.',
+                    },
+                    {
+                        text: '또한 1년 선행(Accel 1 / Pathway 2)과 2년 선행(Accel 2 / Pathway 3)은 단순히 "어려운 문제를 더 푸는 반"이 아니라 **진도 압축(Compacting)** 반입니다.',
+                        subItems: [
+                            '**1년 선행:** 중학교 3년 치 과정(6·7·8학년 수학)을 **6~7학년 2년 만에** 끝냅니다.',
+                            '**2년 선행:** 6학년 단 1년 만에 중학교 과정을 모두 마무리하고, **7학년에 곧바로 고등학교 과목인 Algebra 1**으로 진입합니다.',
+                        ],
+                    },
+                    {
+                        text: '따라서 1년·2년 선행 트랙은 호흡이 매우 빠르며, 학년 초반에 개념 구멍이 생기면 뒤로 갈수록 눈덩이처럼 불어나기 쉽습니다.',
+                    },
+                ],
+            },
+            {
+                heading: '3. 언제 갈아타야 할까? 트랙 전환 골든타임 3가지',
+                body: [],
+                stages: [
+                    {
+                        title: '① On-Level → 1년 선행(Accel 1 / Pathway 2)으로 올리고 싶을 때',
+                        items: [
+                            '**최적의 시기:** **6학년을 마치고 7학년으로 올라갈 때**가 가장 이상적입니다.',
+                            '**주의할 점:** 6학년 On-Level을 듣고 7학년 선행 반으로 바로 점프하면, 선행 반이 6학년 때 이미 끝낸 7학년 일부 단원(비례식 심화, 방정식 기초 등)에 공백이 생깁니다. 반드시 여름방학 동안 **빠진 단원을 채우는 브릿지(Bridge) 학습**을 거쳐야 합니다.',
+                            '**7학년 이후라면?** 7학년 On-Level에서 바로 8학년 Algebra 1으로 건너뛰는 것은 8학년 핵심 개념(Pre-Algebra)이 통째로 빠지므로, 여름방학 CBE 준비나 체계적인 보강 없이는 추천하지 않습니다.',
+                        ],
+                    },
+                    {
+                        title: '② 선행 트랙에서 On-Level로 내려야 할지 고민될 때',
+                        items: [
+                            '성적이 B~C대로 떨어졌다고 무조건 내려갈 필요는 없습니다. 먼저 **성적 하락의 원인**을 정확히 구분해야 합니다.',
+                            '**단순 계산 실수·어휘 부족(이주 초기 등):** 트랙을 유지하면서 개념 정리와 연습량을 보완하면 충분히 회복됩니다.',
+                            '**분수·음수 연산, 일차방정식 원리 자체가 흔들리는 경우:** 무리하게 Algebra 1으로 넘어가면 고등학교 GPA(내신)에 직접 타격을 입습니다. *(주의: 중학교 때 듣는 Algebra 1과 Geometry 성적은 고등학교 성적표에 기록됩니다.)* 이럴 때는 기초를 탄탄히 다지는 편이 장기적으로 훨씬 유리합니다.',
+                        ],
+                    },
+                    {
+                        title: '③ 2년 선행(Accel 2 / Pathway 3) 또는 월반(CBE)을 고민할 때',
+                        items: [
+                            '이공계(STEM) 지망생이라도 **반드시 7학년에 Algebra 1을 들을 필요는 없습니다.** 8학년에 Algebra 1을 시작하는 1년 선행 트랙만으로도 12학년에 AP Calculus BC까지 충분히 마칠 수 있습니다.',
+                            '2년 선행은 아이가 현재 학년 수학의 원리를 **스스로 설명할 수 있을 만큼 완벽히 소화**하고 있을 때만 권장합니다. 개념 구멍을 안고 올라간 무리한 월반은 대부분 고등학교 Algebra 2나 Precalculus에서 급격한 성적 하락으로 돌아옵니다.',
+                        ],
+                    },
+                ],
+            },
+            {
+                heading: '4. 수강신청 전, 학부모님이 확인해야 할 3가지 체크리스트',
+                variant: 'checklistCard',
+                body: [],
+                checklist: [
+                    '**숙제 소요 시간:** 아이가 학교 수학 숙제를 도움 없이 20~30분 안에 끝내는가, 아니면 매번 1시간 이상 붙잡고 있는가?',
+                    '**오답의 성격:** 틀린 문제를 다시 보았을 때 *"아, 부호 실수!"* 하고 고치는가, 아니면 문제의 접근 방향 자체를 모르는가?',
+                    '**Algebra 1 준비도:** 분수/음수 사칙연산, 다단계 일차방정식, 비율과 비례식, 좌표평면의 기울기 개념이 흔들림 없이 잡혀 있는가?',
+                ],
+            },
+            {
+                heading: "마무리: 진도보다 중요한 것은 '원리(Principle-First)'입니다",
+                body: [
+                    '미국 중학교 수학 트랙은 한 번 잘못 선택하면 나중에 되돌리거나 메우는 데 배 이상의 시간이 듭니다. 반대로 아이의 현재 실력을 정확히 진단하고 부족한 연결고리만 채워주면, 어떤 트랙에서도 흔들리지 않는 탄탄한 수학 실력을 만들 수 있습니다.',
+                ],
+            },
+        ],
+        cta: {
+            title: '우리 아이가 내년 선행 트랙(Accel / Advanced)이나 Algebra 1을 감당할 준비가 되었는지 궁금하신가요?',
+            description:
+                'PRISMMath Academy에서는 오스틴 지역(RRISD·LISD) 커리큘럼에 맞춘 Algebra 1 준비도 진단(한국어 해설 포함) 및 1:1 트랙 상담을 제공하고 있습니다. 수강신청 마감 전에 아이의 현재 위치를 객관적으로 점검해 보세요.',
+            buttonText: '무료 레벨 진단 및 수강신청 상담 신청하기',
+            prominent: true,
+        },
+        relatedSlugs: ['austin-math-tracks', 'lisd-math-pathways'],
     },
 ];
 
