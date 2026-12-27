@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Users, UserCheck, Clock, Calendar, MoveRight, CheckCircle2, Sparkles, GraduationCap } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Current Classes & Schedule | PrismMath Academy",
-    description: "View active small-group Logic Labs and 1-on-1 private mentorship classes at PrismMath Academy in Northwest Austin.",
+    title: "Current Math Classes & Cohorts | Northwest Austin, Round Rock & Cedar Park",
+    description: "Small-group math classes aligned with Westwood HS, McNeil HS, Vandegrift HS, Canyon Vista MS, Pearson Ranch MS, and Cedar Valley MS.",
 };
 
 const representedSchools = [
@@ -236,7 +236,7 @@ export default function CurrentClassesPage() {
                     </h1>
 
                     <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                        Every PRISMMath session is taught directly by Dr. Young Ryu in our Northwest Austin private lab. Explore our active small-group Logic Labs and current 1-on-1 mentorship classes below.
+                        Every PRISMMath session is taught directly by Dr. Young Ryu in our Northwest Austin private lab, serving families across Round Rock ISD and Leander ISD. Explore our active small-group Logic Labs, Algebra 1 CBE Prep and AMC 8 pathways, and current 1-on-1 mentorship classes below.
                     </p>
                 </div>
 
@@ -254,7 +254,7 @@ export default function CurrentClassesPage() {
                             </div>
                             <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary">Weekly Schedule Overview</h2>
                             <p className="text-sm text-slate-600 mt-1.5">
-                                Open time slots on the calendar are available to launch a new group cohort or schedule a 1-on-1 mentorship class.
+                                Open time slots on the calendar are available to launch a new Northwest Austin group cohort (including Algebra 1 CBE Prep or AMC 8) or schedule a 1-on-1 mentorship class.
                             </p>
                         </div>
 
@@ -429,7 +429,7 @@ export default function CurrentClassesPage() {
                             <Users className="w-3.5 h-3.5" />
                             Small-Group Cohorts (3–6 Students)
                         </div>
-                        <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary">Active Group Labs</h2>
+                        <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary">Active Group Labs in Northwest Austin</h2>
                     </div>
 
                     {/* Represented Schools Banner */}
@@ -517,7 +517,7 @@ export default function CurrentClassesPage() {
                                     School-Aligned Honors &amp; AP GPA Mastery
                                 </span>
                                 <p className="text-xs text-slate-600 mt-0.5">
-                                    1-on-1 private classes are custom-tailored to the exact curriculum, test rigor, and pacing of local high school math tracks:
+                                    1-on-1 private classes are custom-tailored to the exact curriculum, test rigor, and pacing of Round Rock ISD and Leander ISD high school math tracks:
                                 </p>
                             </div>
                         </div>

@@ -29,7 +29,7 @@ const series = [
         grades: "Grades 7-9",
         icon: Brain,
         color: "from-green-400 to-green-600",
-        description: "Rigorous Algebra I and Geometry sequences using Glencoe as the primary school-aligned text and Jacobs for deep deductive proof.",
+        description: "Rigorous Algebra I (including Algebra 1 CBE Prep) and Geometry sequences using Glencoe as the primary school-aligned text and Jacobs for deep deductive proof.",
         href: "/programs/structural"
     },
     {
@@ -59,7 +59,7 @@ export default function ProgramRoadmap() {
                 <div className="text-center mb-16">
                     <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4">The 5-Series Framework</h2>
                     <p className="text-gray-600 max-w-2xl mx-auto">
-                        A structured progression ensuring mastery at every stage of development.
+                        A structured K–12 progression for Northwest Austin, Round Rock ISD, and Leander ISD students—supporting honors acceleration, Algebra 1 CBE Prep, and AMC 8 readiness at every stage.
                     </p>
                 </div>
 

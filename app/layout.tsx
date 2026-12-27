@@ -15,8 +15,8 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prismmath.com"),
-  title: "PrismMath Academy | PhD-Led University-Track Math in Austin",
-  description: "Austin’s premier math academy for the top 25%. Directed by Dr. Young Ryu (PhD), we replace rote memorization with engineering logic and first-principles thinking.",
+  title: "PRISMMath Academy | PhD-Led Math Tutoring in Northwest Austin & Round Rock",
+  description: "Structured K–12 math enrichment, Algebra 1 CBE prep, AMC 8/10, and AP Calculus tutoring in Northwest Austin, Round Rock ISD, and Leander ISD.",
   verification: {
     other: {
       "naver-site-verification": "690fd716001a3b08634ee7e931ce846aaa82d1eb",

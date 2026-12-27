@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { ArrowRight, MessageSquareText } from 'lucide-react';
+import { ArrowRight, Calendar, Download, MessageSquareText } from 'lucide-react';
 
 interface GuideCtaProps {
     title?: string;
     description?: string;
+    showResourceLinks?: boolean;
 }
 
 const DEFAULT_TITLE =
@@ -14,6 +15,7 @@ const DEFAULT_DESCRIPTION =
 export default function GuideCta({
     title = DEFAULT_TITLE,
     description = DEFAULT_DESCRIPTION,
+    showResourceLinks = false,
 }: GuideCtaProps) {
     return (
         <aside className="mt-16 rounded-2xl bg-slate-50 border border-slate-200/90 p-7 sm:p-9 shadow-xs">
@@ -41,6 +43,28 @@ export default function GuideCta({
                     </Link>
                 </div>
             </div>
+
+            {showResourceLinks && (
+                <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                    <Link
+                        href="/current-classes"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-primary text-xs sm:text-sm font-bold hover:border-blue-300 hover:text-accent-text transition-colors shadow-2xs"
+                    >
+                        <Calendar className="w-4 h-4 text-accent-text shrink-0" />
+                        <span>현재 클래스 &amp; 시간표 보기 (Algebra 1 CBE Prep · AMC 8)</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
+                    <a
+                        href="/downloads/prismmath-algebra1-diagnostic.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-accent text-primary text-xs sm:text-sm font-bold shadow-sm hover:brightness-95 hover:shadow-md transition-all"
+                    >
+                        <Download className="w-4 h-4 text-primary shrink-0" />
+                        <span>Algebra 1 준비도 자가 진단 PDF 다운로드</span>
+                    </a>
+                </div>
+            )}
         </aside>
     );
 }

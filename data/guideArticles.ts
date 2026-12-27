@@ -43,11 +43,13 @@ export interface GuideSection {
     table?: GuideTable;
     callout?: GuideCallout;
     showDiagnosticPdf?: boolean;
+    showMidCta?: boolean;
 }
 
 export interface GuideCtaContent {
     title: string;
     description: string;
+    showResourceLinks?: boolean;
 }
 
 export interface GuideArticle {
@@ -55,6 +57,8 @@ export interface GuideArticle {
     category: GuideCategory;
     tag?: string;
     title: string;
+    seoTitle?: string;
+    seoDescription?: string;
     summary: string;
     publishedAt: string;
     readTime: string;
@@ -127,22 +131,25 @@ export const guideArticles: GuideArticle[] = [
         slug: 'korea-vs-us-math',
         category: '진도 비교',
         title: '한국 vs 미국 수학 커리큘럼 한눈에 비교하기 (초등~고등)',
+        seoTitle: '미국 수학 교육과정 완벽 가이드 (한국 vs 미국 수학 비교) | PRISMMath',
+        seoDescription:
+            '오스틴(라운드락 ISD, 리앤더 ISD) 학부모를 위한 한국 vs 미국 수학 교육과정 비교, 미국 수학 월반 시험(CBE), Algebra 1 및 AMC 8 준비 가이드.',
         summary:
-            '같은 학년이라도 배우는 순서와 깊이가 완전히 다른 한국(2022 개정)과 미국(TEKS·AP) 수학의 핵심 차이를 초등·중등·고등 단계별로 정리했습니다.',
+            '오스틴(라운드락 ISD 수학 · 리앤더 ISD 수학) 학부모님을 위해 한국(2022 개정)과 미국(TEKS·AP) 수학 교육과정의 핵심 차이를 초등·중등·고등 단계별로 비교했습니다. 미국 수학 월반 시험 (CBE), 미국 Algebra 1 준비, 미국 AMC 8 준비까지 한눈에 확인해 보세요.',
         publishedAt: '2026-12-20',
         readTime: '5분',
         sections: [
             {
-                heading: '1. 나선형(Spiral) vs 모듈형(Block): 근본적인 구조 차이',
+                heading: '1. 나선형(Spiral) vs 모듈형(Block): 한국·미국 수학 교육과정의 구조 차이',
                 body: [
                     '한국 수학은 중학교 1~3학년 동안 대수·기하·함수·확률통계를 매 학년마다 조금씩 심화하며 반복하는 나선형(Spiral) 구조입니다.',
-                    '반면 미국 중·고등학교 수학은 Algebra 1 → Geometry → Algebra 2 → Precalculus → Calculus처럼 1년 단위로 한 영역을 집중적으로 파고드는 모듈형(Block) 구조를 따릅니다. 이 구조 차이 때문에 전입 직후 "어떤 단원은 너무 쉽고, 어떤 단원은 갑자기 낯선" 현상이 발생합니다.',
+                    '반면 **라운드락 ISD 수학(RRISD)**과 **리앤더 ISD 수학(LISD)**을 비롯한 미국 중·고등학교 수학은 Algebra 1 → Geometry → Algebra 2 → Precalculus → Calculus처럼 1년 단위로 한 영역을 집중적으로 파고드는 모듈형(Block) 구조를 따릅니다. 오스틴 수학 학원이나 어스틴 수학 과외를 알아보시는 학부모님들께서 전입 직후 "어떤 단원은 너무 쉽고, 어떤 단원은 갑자기 낯선" 이유를 이해하려면 이 구조 차이부터 짚어야 합니다.',
                 ],
             },
             {
-                heading: '2. 초등~고등 학년별 진도 매핑표',
+                heading: '2. 라운드락 ISD · 리앤더 ISD 기준 초등~고등 학년별 진도 매핑표',
                 body: [
-                    '아래 표는 한국 교육과정과 오스틴 지역 미국 공립학교(1년 선행 Accelerated 기준)의 핵심 개념 매핑입니다. 자녀의 현재 학년에서 어느 영역에 공백(Gap)이 생기기 쉬운지 확인해 보세요.',
+                    '아래 표는 한국 교육과정과 오스틴 지역 미국 공립학교(라운드락 ISD 수학 · 리앤더 ISD 수학 1년 선행 Accelerated 기준)의 핵심 개념 매핑입니다. **미국 수학 월반 시험 (CBE)**이나 **미국 Algebra 1 준비**를 앞두고 자녀의 현재 학년에서 어느 영역에 공백(Gap)이 생기기 쉬운지 확인해 보세요.',
                 ],
                 table: {
                     caption: '한국 교과과정 vs 미국(텍사스 TEKS · Honors/AP) 핵심 진도 비교',
@@ -168,9 +175,10 @@ export const guideArticles: GuideArticle[] = [
                         ],
                     ],
                 },
+                showMidCta: true,
             },
             {
-                heading: '3. 한국 학생들이 미국 수학에서 의외로 고전하는 3가지 영역',
+                heading: '3. 한국 학생들이 미국 Algebra 1 준비 및 고등 심화에서 고전하는 3가지 영역',
                 body: [
                     '한국에서 수학 상위권이었던 학생들도 오스틴 명문 학군 Honors 반에 들어가면 첫 학기에 예상치 못한 감점을 겪곤 합니다. 대부분 계산 실력이 아니라 "평가 방식의 차이"에서 비롯됩니다.',
                 ],
@@ -179,13 +187,23 @@ export const guideArticles: GuideArticle[] = [
                     '함수 그래프와 매개변수·극좌표 모델링: Precalculus와 AP Calculus에서는 손계산보다 도함수의 기하학적 의미, 그래프 변화율 해석, 물리·공학 문맥에서의 모델링 해석 능력을 요구합니다.',
                     '수학 용어 및 문장제 독해: 단순 영어 회화 실력과 수학적 어휘(domain, asymptote, rate of change, conditional probability 등)는 별개이므로, 개념을 영문 원어와 논리 구조로 함께 익혀야 합니다.',
                 ],
+                subBlock: {
+                    title: '미국 수학 월반 시험 (CBE) · 미국 AMC 8 준비, 오스틴 수학 학원 선택 기준은?',
+                    body: '라운드락 ISD 수학·리앤더 ISD 수학의 상위 트랙(Accelerated / Pathway 3)을 목표로 **미국 수학 월반 시험 (CBE)**과 **미국 Algebra 1 준비**, 그리고 **미국 AMC 8 준비**를 병행할 때는 단순 연산 반복보다 원리 증명과 영문 문장제 해석을 함께 잡아주는 **오스틴 수학 학원** 또는 **어스틴 수학 과외**를 선택하는 것이 중요합니다. 개념의 뿌리를 정확히 다져야 중학교 월반 이후 고교 Algebra 2 Honors와 AP Calculus에서도 흔들리지 않습니다.',
+                },
                 callout: {
                     title: '가장 이상적인 학습 방향',
                     content:
-                        '한국 수학의 강점인 탄탄한 대수 연산력 위에 미국 Honors·AP가 요구하는 "원리 기반 증명(First-Principle Derivation)"과 "그래프·모델링 해석력"을 결합하면, 미국 내신 최상위와 경시대회(AMC) 모두에서 압도적인 우위를 점할 수 있습니다.',
+                        '한국 수학의 강점인 탄탄한 대수 연산력 위에 미국 Honors·AP가 요구하는 "원리 기반 증명(First-Principle Derivation)"과 "그래프·모델링 해석력"을 결합하면, 미국 내신 최상위와 경시대회(AMC 8/10) 모두에서 압도적인 우위를 점할 수 있습니다.',
                 },
             },
         ],
+        cta: {
+            title: '우리 아이의 미국 학군 수학 배치, Algebra 1 CBE 월반, AMC 8 준비 방향이 궁금하신가요? Dr. Young Ryu와 1:1로 진단해 보세요.',
+            description:
+                '라운드락 ISD · 리앤더 ISD 수학 트랙 배치부터 미국 Algebra 1 준비, 귀국 대비 진도 갭(Gap) 점검까지 한국어로 편하게 상담받으실 수 있습니다.',
+            showResourceLinks: true,
+        },
     },
     {
         slug: 'return-to-korea-math',

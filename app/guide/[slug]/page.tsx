@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import GuideCta from '@/components/GuideCta';
+import GuideMidCta from '@/components/GuideMidCta';
 import DiagnosticPdfBanner from '@/components/DiagnosticPdfBanner';
 import {
     guideArticles,
@@ -57,17 +58,19 @@ export async function generateMetadata({
     }
 
     const articleUrl = `https://prismmath.com/guide/${article.slug}`;
-    const fullTitle = `${article.title} | PRISMMath 오스틴 교육 가이드`;
+    const fullTitle = article.seoTitle ?? `${article.title} | PRISMMath 오스틴 교육 가이드`;
+    const metaDescription = article.seoDescription ?? article.summary;
+    const ogTitle = article.seoTitle ?? article.title;
 
     return {
         title: fullTitle,
-        description: article.summary,
+        description: metaDescription,
         alternates: {
             canonical: `/guide/${article.slug}`,
         },
         openGraph: {
-            title: article.title,
-            description: article.summary,
+            title: ogTitle,
+            description: metaDescription,
             url: articleUrl,
             siteName: 'PRISMMath Academy',
             locale: 'ko_KR',
@@ -80,14 +83,14 @@ export async function generateMetadata({
                     url: '/hero-prism-white.png',
                     width: 1200,
                     height: 630,
-                    alt: article.title,
+                    alt: ogTitle,
                 },
             ],
         },
         twitter: {
             card: 'summary_large_image',
-            title: article.title,
-            description: article.summary,
+            title: ogTitle,
+            description: metaDescription,
             images: ['/hero-prism-white.png'],
         },
     };
@@ -343,6 +346,9 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                     </div>
                                 )}
 
+                                {/* Mid-Article CTA Box (links to /current-classes & diagnostic PDF) */}
+                                {section.showMidCta && <GuideMidCta />}
+
                                 {/* Free Diagnostic PDF Banner (shown right after CBE/EA sections) */}
                                 {section.showDiagnosticPdf && (
                                     <DiagnosticPdfBanner className="mt-8" />
@@ -355,6 +361,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                     <GuideCta
                         title={article.cta?.title}
                         description={article.cta?.description}
+                        showResourceLinks={article.cta?.showResourceLinks}
                     />
 
                     {/* Related Articles */}

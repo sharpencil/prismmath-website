@@ -27,7 +27,7 @@ export default function Programs() {
                             </span>
                         </h1>
                         <p className="text-xl text-gray-500 max-w-2xl mx-auto font-light">
-                            Designed by Dr. Young Ryu, PhD, to provide a seamless ascent to elite engineering and scientific mastery.
+                            Designed by Dr. Young Ryu, PhD, for Northwest Austin, Round Rock ISD, and Leander ISD students—spanning foundational logic, Algebra 1 CBE Prep, AMC 8/10, and AP Calculus.
                         </p>
                     </motion.div>
                 </div>
@@ -43,9 +43,9 @@ export default function Programs() {
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-800 font-bold text-sm mb-6 uppercase tracking-wider">
                             Advanced Track
                         </div>
-                        <h2 className="text-3xl md:text-5xl font-serif font-bold text-primary mb-6">Competitive Logic & <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-accent">AMC Prep</span></h2>
+                        <h2 className="text-3xl md:text-5xl font-serif font-bold text-primary mb-6">Competitive Logic, AMC 8 &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-accent">AMC 10/12 Prep</span></h2>
                         <p className="text-xl text-slate-600 max-w-3xl mx-auto font-medium">
-                            To ensure maximal readiness, PRISMMath has moved away from 'subject-based' long-tail courses to a highly compact, <strong className="text-slate-900">18-week contest-based structure.</strong>
+                            To ensure maximal readiness for Northwest Austin, Round Rock ISD, and Leander ISD competitors, PRISMMath has moved away from &apos;subject-based&apos; long-tail courses to a highly compact, <strong className="text-slate-900">18-week contest-based structure.</strong>
                         </p>
                     </div>
 
