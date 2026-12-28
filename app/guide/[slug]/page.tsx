@@ -144,7 +144,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
             />
             <Navbar />
 
-            <article className="py-12 md:py-16 px-6">
+            <article lang="ko" className="py-12 md:py-16 px-6">
                 <div className="container mx-auto max-w-3xl">
                     {/* Back Link */}
                     <div className="mb-8">
@@ -363,6 +363,28 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                     </div>
                                 )}
 
+                                {/* FAQ List (Server-rendered for Google & Naver SEO) */}
+                                {section.faqs && section.faqs.length > 0 && (
+                                    <div className="space-y-4 pt-1">
+                                        {section.faqs.map((faq, fIdx) => (
+                                            <div
+                                                key={fIdx}
+                                                className="rounded-xl bg-slate-50/90 border border-slate-200/80 p-5 sm:p-6 space-y-2.5"
+                                            >
+                                                <h3 className="text-base font-bold text-[#07223F] leading-snug break-keep flex items-start gap-2.5">
+                                                    <span className="inline-flex items-center justify-center px-2 py-0.5 rounded bg-[#07223F] text-[#63DDF4] text-xs font-bold shrink-0 mt-0.5">
+                                                        Q{fIdx + 1}
+                                                    </span>
+                                                    <span>{faq.question}</span>
+                                                </h3>
+                                                <p className="text-sm sm:text-[15px] text-slate-700 leading-[1.85] break-keep pl-0 sm:pl-9">
+                                                    {renderInlineText(faq.answer)}
+                                                </p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+
                                 {/* Sub-heading Note Block */}
                                 {section.subBlock && (
                                     <div className="pt-2 space-y-2.5">
@@ -459,9 +481,11 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
 
                     {/* Consultation CTA Box */}
                     <GuideCta
+                        eyebrow={article.cta?.eyebrow}
                         title={article.cta?.title}
                         description={article.cta?.description}
                         buttonText={article.cta?.buttonText}
+                        secondaryButton={article.cta?.secondaryButton}
                         showResourceLinks={article.cta?.showResourceLinks}
                         prominent={article.cta?.prominent}
                     />
@@ -472,7 +496,13 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                             <h3 className="text-base font-bold text-primary mb-5">
                                 함께 읽어보면 좋은 가이드
                             </h3>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div
+                                className={`grid grid-cols-1 gap-4 ${
+                                    relatedArticles.length === 3
+                                        ? 'md:grid-cols-3'
+                                        : 'sm:grid-cols-2'
+                                }`}
+                            >
                                 {relatedArticles.map((rel) => (
                                     <Link
                                         key={rel.slug}

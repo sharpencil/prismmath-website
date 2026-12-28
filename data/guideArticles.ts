@@ -40,6 +40,11 @@ export interface GuideNestedBullet {
     subItems?: string[];
 }
 
+export interface GuideFaqItem {
+    question: string;
+    answer: string;
+}
+
 export interface GuideSection {
     heading: string;
     body: string[];
@@ -47,6 +52,7 @@ export interface GuideSection {
     nestedBullets?: GuideNestedBullet[];
     checklist?: string[];
     stages?: GuideStageGroup[];
+    faqs?: GuideFaqItem[];
     subBlock?: GuideSubBlock;
     table?: GuideTable;
     callout?: GuideCallout;
@@ -56,9 +62,14 @@ export interface GuideSection {
 }
 
 export interface GuideCtaContent {
+    eyebrow?: string;
     title: string;
     description: string;
     buttonText?: string;
+    secondaryButton?: {
+        text: string;
+        href: string;
+    };
     showResourceLinks?: boolean;
     prominent?: boolean;
 }
@@ -85,26 +96,26 @@ export const guideArticles: GuideArticle[] = [
         category: '학군/수학 트랙',
         title: '오스틴 북부 학군(RRISD · LISD) 수학 트랙 완벽 해부',
         summary:
-            'Westwood·McNeil(RRISD)과 Vandegrift(LISD) 진학을 앞둔 가정을 위해 중등 Accelerated·TAG 수학 배치부터 CBE 월반 전략까지 핵심만 정리했습니다.',
+            '라운드락 학군(Westwood·McNeil)과 리앤더 학군(Vandegrift) 진학을 앞둔 가정을 위해 오스틴 중학교 수학 반배치(Accelerated·TAG)부터 수학 월반 시험(CBE/EA) 전략까지 핵심만 정리했습니다.',
         publishedAt: '2026-12-20',
         readTime: '6분',
         sections: [
             {
                 heading: '1. 오스틴 북부 학군, 왜 6학년 배치가 고교 4년을 좌우할까?',
                 body: [
-                    '오스틴 북서부 및 테일러 인근 주재원 가정들이 가장 많이 선호하는 Round Rock ISD(RRISD: Spicewood Elem → Canyon Vista MS → Westwood HS / Pearson Ranch MS → McNeil HS)와 Leander ISD(LISD: Vandegrift HS 학군)는 중학교 입학 시점부터 수학 트랙이 세분화됩니다.',
+                    '오스틴 북서부 및 테일러 인근 주재원 가정들이 가장 많이 선호하는 **라운드락 학군**(Round Rock ISD / RRISD: Spicewood Elem → Canyon Vista MS → Westwood HS / Pearson Ranch MS → McNeil HS)과 **리앤더 학군**(Leander ISD / LISD: Vandegrift HS 학군)은 중학교 입학 시점부터 **오스틴 중학교 수학 반배치** 트랙이 세분화됩니다.',
                     '한국과 달리 미국 공립학군은 학년과 무관하게 "어떤 선수 과목(Prerequisite)을 이수했는가"에 따라 고등학교 AP Calculus BC, AP Statistics, 심지어 대학 수준 Multivariable Calculus 수강 가능 여부가 결정됩니다.',
                 ],
                 callout: {
                     title: '핵심 체크포인트',
                     content:
-                        '11학년 전에 AP Calculus AB/BC를 안정적으로 진입하려면 중학교 8학년까지 Algebra 1(이상적으로는 Geometry까지)을 완료하는 것이 RRISD·LISD 상위권 학생들의 표준 로드맵입니다.',
+                        '11학년 전에 AP Calculus AB/BC를 안정적으로 진입하려면 중학교 8학년까지 Algebra 1(이상적으로는 Geometry까지)을 완료하는 것이 라운드락 학군(RRISD)·리앤더 학군(LISD) 상위권 학생들의 표준 로드맵입니다.',
                 },
             },
             {
-                heading: '2. RRISD · LISD 중등~고등 수학 트랙 한눈에 보기',
+                heading: '2. 라운드락 학군(RRISD) · 리앤더 학군(LISD) 중등~고등 수학 트랙 한눈에 보기',
                 body: [
-                    '학군마다 명칭은 조금씩 다르지만(Advanced, Accelerated, Compacted 등) 실제 진도 구조는 크게 일반(On-Level), 1년 선행(Advanced/Accelerated), 2년 선행(Double-Accelerated / CBE 활용)의 세 가지 흐름으로 나뉩니다.',
+                    '학군마다 명칭은 조금씩 다르지만(Advanced, Accelerated, Compacted 등) 실제 진도 구조는 크게 일반(On-Level), 1년 선행(Advanced/Accelerated), 2년 선행(Double-Accelerated / 수학 월반 시험 활용)의 세 가지 흐름으로 나뉩니다.',
                 ],
                 table: {
                     caption: 'RRISD · LISD 기준 대표적인 수학 트랙 경로 비교',
@@ -119,15 +130,16 @@ export const guideArticles: GuideArticle[] = [
                         ['12학년', 'Precalculus / Stats', 'AP Calculus AB / BC', 'Multivariable Calc / AP Stats'],
                     ],
                 },
+                showDiagnosticPdf: true,
             },
             {
-                heading: '3. 전입생이 가장 많이 놓치는 변수: CBE(Credit-by-Exam)',
+                heading: '3. 전입생이 가장 많이 놓치는 변수: 수학 월반 시험 CBE(Credit-by-Exam)',
                 body: [
                     '한국에서 오스틴으로 중도에 전입한 초등 고학년~중학생의 경우, 실제 수학 실력은 충분함에도 미국 학교 성적 기록이 없어 On-Level 반에 배치되는 사례가 매우 많습니다.',
-                    '이때 활용할 수 있는 공식 제도가 바로 교육청 주관 Credit-by-Exam(CBE)입니다. 보통 80점 이상(학군·과목에 따라 무이수 시험 기준 80% 또는 90% 기준 적용)을 통과하면 해당 학년 수학을 건너뛰고 상위 트랙으로 진입할 수 있습니다.',
+                    '이때 활용할 수 있는 공식 제도가 바로 교육청 주관 **수학 월반 시험(Credit-by-Exam / CBE, 리앤더 학군 EA)**입니다. 보통 80점 이상(학군·과목에 따라 무이수 시험 기준 80% 또는 90% 기준 적용)을 통과하면 해당 학년 수학을 건너뛰고 상위 트랙으로 진입할 수 있습니다.',
                 ],
                 bullets: [
-                    '시험 일정: RRISD·LISD 모두 연 2~4회(주로 여름·가을·봄) 정기 신청 기간을 운영하므로 최소 2~3개월 전 카운슬러 확인이 필수입니다.',
+                    '시험 일정: 라운드락 학군(RRISD)·리앤더 학군(LISD) 모두 연 2~4회(주로 여름·가을·봄) 정기 신청 기간을 운영하므로 최소 2~3개월 전 카운슬러 확인이 필수입니다.',
                     '출제 범위: 텍사스 주 교육과정(TEKS) 기반이며, 한국 교과에서는 다루지 않는 금융 수학(Personal Financial Literacy), 박스플롯(Box Plot), 통계적 표본 추출 용어 등이 포함되어 있어 사전 대비가 필요합니다.',
                     '고교 학점 과목 주의: Algebra 1이나 Geometry처럼 고등학교 GPA에 반영되는 과목은 단순 통과보다 "탄탄한 개념 완성 후 90% 이상 고득점"을 목표로 준비해야 이후 Honors 내신에서 흔들리지 않습니다.',
                 ],
@@ -136,10 +148,31 @@ export const guideArticles: GuideArticle[] = [
                     content:
                         '무조건 빠른 월반이 정답은 아닙니다. 특히 Westwood나 Vandegrift 고교의 Honors Algebra 2와 Precalculus는 시험 난이도와 증명 요구 수준이 매우 높기 때문에, 속도(Acceleration)보다 대수적 구조 이해(Conceptual Depth)가 먼저 점검되어야 합니다.',
                 },
-                showDiagnosticPdf: true,
+            },
+            {
+                heading: '4. 자주 묻는 질문 (FAQ): 오스틴 중학교 수학 반배치 & 수학 월반 시험',
+                body: [],
+                faqs: [
+                    {
+                        question: '오스틴 중학교 수학 반배치(6학년)는 라운드락 학군과 리앤더 학군이 어떻게 다른가요?',
+                        answer: '**라운드락 학군(RRISD)**은 On-Level, Accel 1(1년 선행), TAG Accel 2(2년 선행) 체계로 운영되며 초등 5학년 TAG 이수 여부와 학군 배치 기준을 반영합니다. **리앤더 학군(LISD)**은 Math 5/6~7/8 압축 과정을 중심으로 Pathway 1(표준), Pathway 2(1년 선행), Pathway 3(2년 선행)으로 구분되며 STAAR·MAP 성적과 6학년 진입 전 배치고사를 활용합니다.',
+                    },
+                    {
+                        question: '한국에서 중도에 전입했는데, 수학 월반 시험(CBE/EA)은 언제 신청해야 하나요?',
+                        answer: '**수학 월반 시험**은 라운드락 학군에서 CBE(Credit-by-Exam), 리앤더 학군에서 EA(Exam for Acceleration)로 불리며 학기 시작 전 지정된 신청 기간에만 접수할 수 있습니다. 특히 리앤더 학군은 신청 마감(통상 5월 초)이 빠르므로, 전입이 확정되는 즉시 배정 중학교 카운슬러에게 응시 일정을 확인하시는 것이 안전합니다.',
+                    },
+                    {
+                        question: '7학년 Algebra 1(2년 선행)과 8학년 Algebra 1(1년 선행) 중 어떤 트랙이 더 유리할까요?',
+                        answer: '8학년에 Algebra 1을 시작하는 1년 선행만으로도 12학년에 AP Calculus AB/BC까지 충분히 이수할 수 있습니다. 7학년 Algebra 1(2년 선행)은 분수·음수 연산, 다단계 일차방정식, 함수 개념을 스스로 설명할 수 있을 만큼 기초가 탄탄한 학생에게 권장되며, 위 트랙 표 아래의 **Algebra 1 무료 자가 진단 PDF**로 먼저 준비도를 확인해 보실 수 있습니다.',
+                    },
+                ],
             },
         ],
-        relatedSlugs: ['lisd-rrisd-middle-school-math-track', 'lisd-math-pathways'],
+        relatedSlugs: [
+            'dsat-math-strategy',
+            'lisd-rrisd-middle-school-math-track',
+            'lisd-math-pathways',
+        ],
     },
     {
         slug: 'korea-vs-us-math',
@@ -218,6 +251,7 @@ export const guideArticles: GuideArticle[] = [
                 '라운드락 ISD · 리앤더 ISD 수학 트랙 배치부터 미국 Algebra 1 준비, 귀국 대비 진도 갭(Gap) 점검까지 한국어로 편하게 상담받으실 수 있습니다.',
             showResourceLinks: true,
         },
+        relatedSlugs: ['dsat-math-strategy', 'austin-math-tracks'],
     },
     {
         slug: 'return-to-korea-math',
@@ -624,6 +658,119 @@ export const guideArticles: GuideArticle[] = [
             prominent: true,
         },
         relatedSlugs: ['austin-math-tracks', 'lisd-math-pathways'],
+    },
+    {
+        slug: 'dsat-math-strategy',
+        category: '미국 입시',
+        tag: 'SAT / 대입 전략',
+        title: '디지털 SAT 수학(DSAT Math) 완벽 공략: 750+ 고득점을 가르는 3가지 핵심 전략',
+        seoTitle: '디지털 SAT 수학(DSAT) 완벽 공략 & Desmos 전략 | PRISMMath',
+        seoDescription:
+            '디지털 SAT 수학 44문항 적응형(Adaptive) 구조부터 70%를 차지하는 대수 영역, Desmos 계산기 활용법과 Module 2 킬러 문항 대비 전략까지 오스틴 학부모님을 위해 정리했습니다.',
+        summary:
+            '학교 수학 내신은 A인데, 모의고사 SAT 수학 점수가 600점대 후반에서 멈춰 있나요? 디지털 SAT(DSAT) 수학의 적응형(Adaptive) 구조, Desmos 계산기의 진짜 활용법, 그리고 상위권이 반드시 넘어야 할 Module 2 킬러 문항 대비법을 정리했습니다.',
+        publishedAt: '2026-12-28',
+        readTime: '6분',
+        sections: [
+            {
+                heading: "1. 디지털 SAT 수학, 왜 '문제 풀이 양'보다 '구조 이해'가 먼저일까?",
+                body: [
+                    '종이 시험에서 완전 디지털(Bluebook)로 전환된 디지털 SAT 수학은 총 44문항, 70분(모듈당 22문항 · 35분)으로 구성됩니다. 문항당 평균 약 95초의 시간이 주어지며, 약 75%는 4지선다 객관식, 약 25%는 주관식(Student-Produced Response)입니다.',
+                    '학부모님이 가장 먼저 아셔야 할 핵심은 **모듈 적응형(Section-Adaptive) 채점 구조**입니다.',
+                ],
+                bullets: [
+                    'Module 1의 정확도가 점수의 상한선을 결정합니다: Module 1(22문항)에서 일정 기준 이상(보통 약 16~18문항 이상)을 맞춰야 난이도가 높은 Hard Module 2로 배정됩니다.',
+                    'Easy Module 2에 배정되면 고득점이 불가능합니다: 만약 Module 1에서 실수가 잦아 Easy Module 2로 내려가면, 후반부 22문항을 모두 맞히더라도 최종 점수는 대략 600점대 중반에서 상한선(Cap)이 걸리게 됩니다.',
+                ],
+                callout: {
+                    title: '핵심 체크포인트',
+                    content:
+                        '750~800점 만점을 목표로 한다면 "어려운 문제를 맞히는 연습"보다 **Module 1에서 실수 없이 20문항 이상을 안정적으로 확보하는 정확도 훈련**이 최우선입니다.',
+                },
+            },
+            {
+                heading: "2. 출제 영역 한눈에 보기: 사실상 'Algebra 1 + 2'가 70%",
+                body: [
+                    '디지털 SAT 수학은 총 4개 영역으로 출제됩니다. 표를 보시면 왜 중·고등 대수(Algebra) 기초가 흔들리면 점수가 오르지 않는지 한눈에 알 수 있습니다.',
+                ],
+                table: {
+                    headers: ['출제 영역 (Domain)', '비중', '문항 수 (총 44문항)', '핵심 출제 내용'],
+                    rows: [
+                        [
+                            'Algebra (대수)',
+                            '약 35%',
+                            '13~15문항',
+                            '일차방정식, 부등식, 연립방정식, 일차함수 해석',
+                        ],
+                        [
+                            'Advanced Math (고급 대수)',
+                            '약 35%',
+                            '13~15문항',
+                            '이차함수, 지수·로그(성장/감소), 다항식, 무리·유리식',
+                        ],
+                        [
+                            'Problem-Solving & Data',
+                            '약 15%',
+                            '5~7문항',
+                            '비율, 백분율, 확률, 통계 및 그래프 해석',
+                        ],
+                        [
+                            'Geometry & Trigonometry',
+                            '약 15%',
+                            '5~7문항',
+                            '도형, 원의 방정식, 삼각비(기본 삼각함수)',
+                        ],
+                    ],
+                    note: '**Algebra + Advanced Math = 전체의 약 70%(약 30문항):** 즉, 학교에서 Algebra 1, Geometry, Algebra 2 과정을 탄탄하게 마친 학생이라면 이미 시험 범위의 대부분을 배운 상태입니다. Precalculus나 AP Calculus를 선행하지 않아도 800점 만점이 충분히 가능합니다.',
+                },
+            },
+            {
+                heading: '3. Desmos 계산기, 만능일까 함정일까?',
+                body: [
+                    '디지털 SAT 수학은 전 구간에서 Bluebook 내장 Desmos 그래핑 계산기를 사용할 수 있습니다. 하지만 Desmos를 대하는 학생들의 태도는 크게 두 가지 함정으로 나뉩니다.',
+                ],
+                bullets: [
+                    'Desmos를 전혀 안 쓰는 경우 (시간 부족): 연립방정식의 교점, 이차함수의 꼭짓점, 회귀분석(Regression) 등을 모두 손으로 풀다가 정작 시간이 필요한 마지막 4~5문항을 찍고 끝내는 경우가 많습니다.',
+                    'Desmos에만 의존하는 경우 (Module 2 Hard 벽): College Board 역시 학생들이 Desmos를 쓴다는 사실을 잘 알고 있습니다. 그래서 Hard Module 2의 18~22번 문항에서는 숫자 대신 상수(a, b, k, p)가 들어간 기호(Symbolic) 문제를 출제해 Desmos로 그래프를 그릴 수 없도록 원천 차단합니다.',
+                ],
+                callout: {
+                    title: 'Dr. Ryu의 조언',
+                    content:
+                        '진짜 고득점 전략은 **"Desmos로 10초 만에 끝낼 문제"와 "대수적 원리로 풀어야 할 문제"를 3초 안에 구분하는 눈**을 기르는 것입니다. 앞부분 문제에서 Desmos로 시간을 벌어두고, 확보한 시간을 Module 2 후반부 기호 문제에 집중 투자해야 780~800점이 안정적으로 나옵니다.',
+                },
+            },
+            {
+                heading: '4. 자주 묻는 질문 (FAQ)',
+                body: [],
+                faqs: [
+                    {
+                        question: '디지털 SAT 수학 준비는 몇 학년부터 시작하는 것이 가장 좋나요?',
+                        answer: '가장 이상적인 시기는 **Algebra 2를 수강 중이거나 마친 직후(보통 9학년 여름~10학년)**입니다. 11학년은 AP 과목 내신과 대입 준비로 시간이 절대적으로 부족하므로, 10학년 여름이나 11학년 가을 첫 시험에서 수학 점수를 750+로 먼저 확정 지어 두는 것이 유리합니다.',
+                    },
+                    {
+                        question: '학교 Honors Algebra 2 / Precalculus에서 A를 받는데 왜 SAT 수학 점수가 안 나오나요?',
+                        answer: '학교 시험은 최근에 배운 1~2개 단원만 출제되지만, SAT는 중학교 기초부터 Algebra 2까지 전 범위가 섞여 나오며 단위 함정, 가짜 y절편(Fake y-intercept), 해가 없거나 무수히 많은 연립방정식 등 특유의 출제 패턴이 있습니다. 개념 부족이 아니라 **SAT 출제 언어와 함정 패턴에 대한 훈련**이 필요한 경우입니다.',
+                    },
+                    {
+                        question: '실전 감각을 키우려면 어떤 자료로 공부해야 하나요?',
+                        answer: '시중 문제집만 무작정 풀기보다, 실제 시험 앱인 **Bluebook 공식 모의고사**로 시간 배분(Module당 35분)과 오답 노트(Error Log)를 병행해야 합니다.',
+                    },
+                ],
+            },
+        ],
+        cta: {
+            eyebrow: '1:1 Academic Diagnosis & 16-Class DSAT Math',
+            title: '우리 아이의 현재 SAT 수학 약점 영역과 750+ 달성 로드맵이 궁금하신가요?',
+            description:
+                '오스틴 북서부(Round Rock · Cedar Park · Leander · Vandegrift · Westwood 학군) 학생들을 위한 PRISMMath 16강 디지털 SAT 수학 집중반에서는 Desmos 실전 테크닉부터 Hard Module 2 킬러 문항까지 체계적으로 완성합니다.',
+            buttonText: '무료 진단 상담 신청하기',
+            secondaryButton: {
+                text: '현재 개설된 DSAT 수학 클래스 보기',
+                href: '/current-classes',
+            },
+            prominent: true,
+        },
+        relatedSlugs: ['austin-math-tracks', 'korea-vs-us-math'],
     },
 ];
 

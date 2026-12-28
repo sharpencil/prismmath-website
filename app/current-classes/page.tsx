@@ -21,6 +21,15 @@ const representedSchools = [
 // Easy-to-edit schedule configuration
 const activeGroupLabs = [
     {
+        name: "Geometry",
+        track: "Structural Series",
+        grades: "Grades 7–9",
+        duration: "75 Min / Week",
+        schedule: "Thursdays, 5:00 PM",
+        status: "Open / Enrolling",
+        description: "School-aligned Euclidean and coordinate geometry (Glencoe Geometry & Jacobs Geometry) emphasizing deductive proofs, visual logic, and spatial reasoning.",
+    },
+    {
         name: "Algebra 1",
         track: "Structural Series",
         grades: "Grades 6–8",
@@ -39,7 +48,16 @@ const activeGroupLabs = [
         description: "Transitional mastery from arithmetic architecture to abstract algebraic reasoning (Dimensions Math 6 / AoPS Prealgebra).",
     },
     {
-        name: "Junior Lab 4",
+        name: "Junior Lab 4A",
+        track: "Junior Math Lab Series",
+        grades: "Grade 4",
+        duration: "75 Min / Week",
+        schedule: "Mondays, 3:20 PM",
+        status: "Open / Enrolling",
+        description: "Building visual model-drawing, multi-step number sense, and joyful logical discovery through Singapore Math Dimensions.",
+    },
+    {
+        name: "Junior Lab 4B",
         track: "Junior Math Lab Series",
         grades: "Grade 4",
         duration: "75 Min / Week",
@@ -112,6 +130,15 @@ const weeklyCalendar = [
         dayFull: "Monday",
         sessions: [
             {
+                startHour: 15,
+                startMin: 20,
+                durationMin: 75,
+                time: "3:20 – 4:35 PM",
+                title: "Junior Lab 4A",
+                type: "group" as const,
+                meta: "Group Lab · Grade 4",
+            },
+            {
                 startHour: 17,
                 startMin: 30,
                 durationMin: 90,
@@ -179,9 +206,18 @@ const weeklyCalendar = [
                 startMin: 10,
                 durationMin: 75,
                 time: "3:10 – 4:25 PM",
-                title: "Junior Lab 4",
+                title: "Junior Lab 4B",
                 type: "group" as const,
                 meta: "Group Lab · Grade 4",
+            },
+            {
+                startHour: 17,
+                startMin: 0,
+                durationMin: 75,
+                time: "5:00 – 6:15 PM",
+                title: "Geometry",
+                type: "group" as const,
+                meta: "Group Lab · Grades 7–9",
             },
         ],
     },

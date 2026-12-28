@@ -9,6 +9,14 @@ import DiagnosticPdfBanner from '@/components/DiagnosticPdfBanner';
 // 요일/시간 수정용 배열
 const koreanGroupLabs = [
     {
+        name: "Geometry",
+        subtitle: "Structural Series · 기하학(Geometry) 심화",
+        grades: "7–9학년",
+        duration: "주 1회 75분",
+        schedule: "목요일 오후 5:00 (Thu 5:00 PM)",
+        description: "로컬 학교 주교재인 Glencoe Geometry와 부교재 Jacobs를 기반으로 내신·CBE 완벽 대비는 물론 논리적 연역 증명과 도형·좌표 사고력을 구축합니다.",
+    },
+    {
         name: "Algebra 1",
         subtitle: "Structural Series · 대수 1 심화",
         grades: "6–8학년",
@@ -25,7 +33,15 @@ const koreanGroupLabs = [
         description: "초등 연산에서 추상적인 중등 대수(Algebra)로 넘어가는 가장 중요한 시기에 빈틈없는 개념 체계를 완성합니다.",
     },
     {
-        name: "Junior Lab 4",
+        name: "Junior Lab 4A",
+        subtitle: "Junior Math Lab · 초등 심화 4",
+        grades: "4학년",
+        duration: "주 1회 75분",
+        schedule: "월요일 오후 3:20 (Mon 3:20 PM)",
+        description: "싱가포르 수학(Dimensions Math)의 시각적 모델링과 다단계 논리 추론을 통해 탄탄한 수리 사고력을 기릅니다.",
+    },
+    {
+        name: "Junior Lab 4B",
         subtitle: "Junior Math Lab · 초등 심화 4",
         grades: "4학년",
         duration: "주 1회 75분",
@@ -97,6 +113,15 @@ const koreanWeeklyCalendar = [
         dayKor: "월요일",
         sessions: [
             {
+                startHour: 15,
+                startMin: 20,
+                durationMin: 75,
+                time: "3:20 – 4:35 PM",
+                title: "Junior Lab 4A",
+                type: "group" as const,
+                meta: "그룹 랩 · 4학년",
+            },
+            {
                 startHour: 17,
                 startMin: 30,
                 durationMin: 90,
@@ -164,9 +189,18 @@ const koreanWeeklyCalendar = [
                 startMin: 10,
                 durationMin: 75,
                 time: "3:10 – 4:25 PM",
-                title: "Junior Lab 4",
+                title: "Junior Lab 4B",
                 type: "group" as const,
                 meta: "그룹 랩 · 4학년",
+            },
+            {
+                startHour: 17,
+                startMin: 0,
+                durationMin: 75,
+                time: "5:00 – 6:15 PM",
+                title: "Geometry",
+                type: "group" as const,
+                meta: "그룹 랩 · 7–9학년",
             },
         ],
     },

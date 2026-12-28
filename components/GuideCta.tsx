@@ -2,13 +2,19 @@ import Link from 'next/link';
 import { ArrowRight, Calendar, Download, MessageSquareText } from 'lucide-react';
 
 interface GuideCtaProps {
+    eyebrow?: string;
     title?: string;
     description?: string;
     buttonText?: string;
+    secondaryButton?: {
+        text: string;
+        href: string;
+    };
     showResourceLinks?: boolean;
     prominent?: boolean;
 }
 
+const DEFAULT_EYEBROW = '1:1 Academic Diagnosis';
 const DEFAULT_TITLE =
     '우리 아이의 미국 학군 수학 배치나 귀국 대비 진도 갭(Gap)이 궁금하신가요? Dr. Young Ryu와 1:1로 진단해 보세요.';
 const DEFAULT_DESCRIPTION =
@@ -16,9 +22,11 @@ const DEFAULT_DESCRIPTION =
 const DEFAULT_BUTTON_TEXT = '무료 진단 상담 신청하기';
 
 export default function GuideCta({
+    eyebrow = DEFAULT_EYEBROW,
     title = DEFAULT_TITLE,
     description = DEFAULT_DESCRIPTION,
     buttonText = DEFAULT_BUTTON_TEXT,
+    secondaryButton,
     showResourceLinks = false,
     prominent = false,
 }: GuideCtaProps) {
@@ -30,7 +38,7 @@ export default function GuideCta({
                     <div className="space-y-3">
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#63DDF4]/30 text-xs font-bold tracking-wider uppercase text-[#63DDF4]">
                             <MessageSquareText className="w-3.5 h-3.5" />
-                            <span>1:1 Academic Diagnosis</span>
+                            <span>{eyebrow}</span>
                         </div>
                         <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug break-keep">
                             {title}
@@ -48,6 +56,16 @@ export default function GuideCta({
                             <span>{buttonText}</span>
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform shrink-0" />
                         </Link>
+                        {secondaryButton && (
+                            <Link
+                                href={secondaryButton.href}
+                                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/10 border border-white/25 text-white text-sm sm:text-base font-bold hover:bg-white/20 transition-all group"
+                            >
+                                <Calendar className="w-4 h-4 text-[#63DDF4] shrink-0" />
+                                <span>{secondaryButton.text}</span>
+                                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                            </Link>
+                        )}
                     </div>
                 </div>
             </aside>
@@ -60,7 +78,7 @@ export default function GuideCta({
                 <div className="space-y-2.5 max-w-xl">
                     <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-accent-text">
                         <MessageSquareText className="w-3.5 h-3.5" />
-                        <span>1:1 Academic Diagnosis</span>
+                        <span>{eyebrow}</span>
                     </div>
                     <p className="text-base sm:text-lg font-semibold text-primary leading-relaxed break-keep">
                         {title}
@@ -70,7 +88,7 @@ export default function GuideCta({
                     </p>
                 </div>
 
-                <div className="shrink-0">
+                <div className="shrink-0 flex flex-col gap-2.5">
                     <Link
                         href="/contact"
                         className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full bg-primary text-white text-sm font-bold hover:bg-blue-700 transition-colors shadow-sm group"
@@ -78,6 +96,16 @@ export default function GuideCta({
                         <span>{buttonText}</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </Link>
+                    {secondaryButton && (
+                        <Link
+                            href={secondaryButton.href}
+                            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-full bg-white border border-slate-200 text-primary text-xs sm:text-sm font-bold hover:border-blue-300 hover:text-accent-text transition-colors shadow-2xs group"
+                        >
+                            <Calendar className="w-4 h-4 text-accent-text shrink-0" />
+                            <span>{secondaryButton.text}</span>
+                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                        </Link>
+                    )}
                 </div>
             </div>
 

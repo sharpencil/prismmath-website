@@ -114,9 +114,11 @@ export default function Contact() {
                                     </div>
                                     <div className="space-y-2.5">
                                         {[
+                                            { name: "Geometry", detail: "75 Min/Wk · Grades 7–9", schedule: "Thu, 5:00 PM" },
                                             { name: "Algebra 1", detail: "75 Min/Wk · Grades 6–8", schedule: "Tue, 4:10 PM" },
                                             { name: "Prealgebra", detail: "75 Min/Wk · Grades 5–7", schedule: "Fri, 3:20 PM" },
-                                            { name: "Junior Lab 4", detail: "75 Min/Wk · Grade 4", schedule: "Thu, 3:10 PM" },
+                                            { name: "Junior Lab 4A", detail: "75 Min/Wk · Grade 4", schedule: "Mon, 3:20 PM" },
+                                            { name: "Junior Lab 4B", detail: "75 Min/Wk · Grade 4", schedule: "Thu, 3:10 PM" },
                                         ].map((lab, idx) => (
                                             <div
                                                 key={idx}
