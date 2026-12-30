@@ -100,7 +100,7 @@ const privateMentorshipRoster = [
         grades: "Grade 9",
         school: "Vandegrift High",
         track: "1:1 Private Research Track",
-        schedule: "Tuesdays, 8:00 PM",
+        schedule: "Sundays, 10:00 AM",
         duration: "90 Min / Week",
         focus: "Glencoe & Foerster Algebra 2 · Polynomial, Logarithmic & Complex Systems",
     },
@@ -123,7 +123,17 @@ const weeklyCalendar = [
     {
         dayShort: "SUN",
         dayFull: "Sunday",
-        sessions: [],
+        sessions: [
+            {
+                startHour: 10,
+                startMin: 0,
+                durationMin: 90,
+                time: "10:00 – 11:30 AM",
+                title: "Algebra 2",
+                type: "private" as const,
+                meta: "1:1 · G9 · Vandegrift HS",
+            },
+        ],
     },
     {
         dayShort: "MON",
@@ -161,15 +171,6 @@ const weeklyCalendar = [
                 title: "Algebra 1",
                 type: "group" as const,
                 meta: "Group Lab · Grades 6–8",
-            },
-            {
-                startHour: 20,
-                startMin: 0,
-                durationMin: 90,
-                time: "8:00 – 9:30 PM",
-                title: "Algebra 2",
-                type: "private" as const,
-                meta: "1:1 · G9 · Vandegrift HS",
             },
         ],
     },

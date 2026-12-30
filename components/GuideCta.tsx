@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Calendar, Download, MessageSquareText } from 'lucide-react';
+import { ArrowRight, Calendar, Download, GraduationCap, MessageSquareText } from 'lucide-react';
 
 interface GuideCtaProps {
     eyebrow?: string;
@@ -112,11 +112,19 @@ export default function GuideCta({
             {showResourceLinks && (
                 <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                     <Link
+                        href="/korean"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-primary text-xs sm:text-sm font-bold hover:border-blue-300 hover:text-accent-text transition-colors shadow-2xs"
+                    >
+                        <GraduationCap className="w-4 h-4 text-accent-text shrink-0" />
+                        <span>PRISMMath 한국어 학원 안내</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
+                    <Link
                         href="/current-classes"
                         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-primary text-xs sm:text-sm font-bold hover:border-blue-300 hover:text-accent-text transition-colors shadow-2xs"
                     >
                         <Calendar className="w-4 h-4 text-accent-text shrink-0" />
-                        <span>현재 클래스 &amp; 시간표 보기 (Algebra 1 CBE Prep · AMC 8)</span>
+                        <span>현재 클래스 &amp; 시간표 보기</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </Link>
                     <a
@@ -126,7 +134,7 @@ export default function GuideCta({
                         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-accent text-primary text-xs sm:text-sm font-bold shadow-sm hover:brightness-95 hover:shadow-md transition-all"
                     >
                         <Download className="w-4 h-4 text-primary shrink-0" />
-                        <span>Algebra 1 준비도 자가 진단 PDF 다운로드</span>
+                        <span>Algebra 1 자가 진단 PDF</span>
                     </a>
                 </div>
             )}

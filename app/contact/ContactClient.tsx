@@ -166,7 +166,7 @@ export default function Contact() {
                                             { course: "AP Calculus AB", grade: "G11", school: "Westwood HS", schedule: "Sat, 7:30 PM" },
                                             { course: "Precalculus", grade: "G10", school: "Westwood HS", schedule: "Wed, 7:00 PM" },
                                             { course: "Precalculus", grade: "G10", school: "Westwood HS", schedule: "Mon, 5:30 PM" },
-                                            { course: "Algebra 2", grade: "G9", school: "Vandegrift HS", schedule: "Tue, 8:00 PM" },
+                                            { course: "Algebra 2", grade: "G9", school: "Vandegrift HS", schedule: "Sun, 10:00 AM" },
                                         ].map((item, idx) => (
                                             <div
                                                 key={idx}

@@ -16,6 +16,10 @@ export const metadata: Metadata = {
     description: PAGE_DESCRIPTION,
     alternates: {
         canonical: '/guide',
+        languages: {
+            'ko-KR': 'https://prismmath.com/guide',
+            'x-default': 'https://prismmath.com/guide',
+        },
     },
     openGraph: {
         title: PAGE_TITLE,
@@ -43,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function GuidePage() {
     return (
-        <main className="min-h-screen relative overflow-hidden bg-white selection:bg-accent/30 selection:text-primary pt-24">
+        <main lang="ko" className="min-h-screen relative overflow-hidden bg-white selection:bg-accent/30 selection:text-primary pt-24">
             <Navbar />
 
             {/* Header Section */}

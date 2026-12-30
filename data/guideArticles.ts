@@ -244,6 +244,24 @@ export const guideArticles: GuideArticle[] = [
                         '한국 수학의 강점인 탄탄한 대수 연산력 위에 미국 Honors·AP가 요구하는 "원리 기반 증명(First-Principle Derivation)"과 "그래프·모델링 해석력"을 결합하면, 미국 내신 최상위와 경시대회(AMC 8/10) 모두에서 압도적인 우위를 점할 수 있습니다.',
                 },
             },
+            {
+                heading: '4. 미국 수학 교육과정 자주 묻는 질문 (FAQ)',
+                body: [],
+                faqs: [
+                    {
+                        question: '미국 수학 교육과정은 한국과 비교해 진도가 느린 편인가요?',
+                        answer: '초등 및 중등 표준(On-Level) 과정은 한국보다 연산 진도가 완만하게 느껴질 수 있습니다. 하지만 오스틴 지역의 **라운드락 학군(RRISD)**과 **리앤더 학군(LISD)**에서는 1~2년 선행 트랙(Accel 1/2 · Pathway 2/3)을 통해 중학교 7~8학년에 Algebra 1과 Geometry를 마치고 고등학교에서 AP Calculus AB/BC·AP Statistics까지 이수하므로, 상위 트랙으로 갈수록 진도 속도와 논증 깊이가 매우 높아집니다.',
+                    },
+                    {
+                        question: '오스틴(RRISD · LISD) 전입 후 미국 수학 교육과정 트랙은 어떻게 배정받나요?',
+                        answer: '재학 중에는 STAAR·MAP 성적과 교사 평가로 배치되며, 한국에서 중도 전입하거나 상위 트랙으로 이동할 때는 학군 자체 배치고사 또는 **월반 시험(RRISD CBE · LISD Exam for Acceleration)**을 통해 Algebra 1 등 상위 과목에 진입할 수 있습니다. 학군별 신청 마감(특히 리앤더 학군은 5월 초)이 빠르므로 사전에 준비도를 점검해 두는 것이 안전합니다.',
+                    },
+                    {
+                        question: '한국 수학으로 공부하다 미국 수학 교육과정(Algebra 1 · Geometry)으로 넘어갈 때 가장 먼저 보완할 점은 무엇인가요?',
+                        answer: '계산 자체보다 **영문 수학 용어 및 문장제 독해**, 미국 Geometry 특유의 **단계별 연역 증명(Two-Column / Paragraph Proof)**, 그리고 **그래프·함수 모델링(Desmos · TI-84 활용)**을 우선 보완해야 합니다. 한국식 탄탄한 대수 연산력에 원리 중심 증명 훈련을 더하면 Honors와 AP 과정에서도 빠르게 최상위권을 유지할 수 있습니다.',
+                    },
+                ],
+            },
         ],
         cta: {
             title: '우리 아이의 미국 학군 수학 배치, Algebra 1 CBE 월반, AMC 8 준비 방향이 궁금하신가요? Dr. Young Ryu와 1:1로 진단해 보세요.',

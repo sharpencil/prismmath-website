@@ -74,6 +74,10 @@ export async function generateMetadata({
         description: metaDescription,
         alternates: {
             canonical: `/guide/${article.slug}`,
+            languages: {
+                'ko-KR': articleUrl,
+                'x-default': articleUrl,
+            },
         },
         openGraph: {
             title: ogTitle,
@@ -136,12 +140,36 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
         mainEntityOfPage: `https://prismmath.com/guide/${article.slug}`,
     };
 
+    const faqItems = article.sections.flatMap((section) => section.faqs ?? []);
+    const faqJsonLd =
+        faqItems.length > 0
+            ? {
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  inLanguage: 'ko-KR',
+                  mainEntity: faqItems.map((faq) => ({
+                      '@type': 'Question',
+                      name: faq.question,
+                      acceptedAnswer: {
+                          '@type': 'Answer',
+                          text: faq.answer.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1'),
+                      },
+                  })),
+              }
+            : null;
+
     return (
-        <main className="min-h-screen relative overflow-hidden bg-white selection:bg-accent/30 selection:text-primary pt-24">
+        <main lang="ko" className="min-h-screen relative overflow-hidden bg-white selection:bg-accent/30 selection:text-primary pt-24">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
             />
+            {faqJsonLd && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+                />
+            )}
             <Navbar />
 
             <article lang="ko" className="py-12 md:py-16 px-6">

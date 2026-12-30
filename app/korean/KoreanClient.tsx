@@ -84,7 +84,7 @@ const koreanPrivateRoster = [
         school: "Vandegrift High",
         subtitle: "1:1 고교 내신(GPA) & 심화 과정",
         duration: "주 1회 90분",
-        schedule: "화요일 오후 8:00 (Tue 8:00 PM)",
+        schedule: "일요일 오전 10:00 (Sun 10:00 AM)",
         focus: "Vandegrift 고교 Algebra 2 내신 완벽 대비 · Glencoe & Foerster 교재 기반 심화 응용",
     },
 ];
@@ -106,7 +106,17 @@ const koreanWeeklyCalendar = [
     {
         dayShort: "SUN",
         dayKor: "일요일",
-        sessions: [],
+        sessions: [
+            {
+                startHour: 10,
+                startMin: 0,
+                durationMin: 90,
+                time: "10:00 – 11:30 AM",
+                title: "Algebra 2",
+                type: "private" as const,
+                meta: "1:1 · 9학년 · Vandegrift HS",
+            },
+        ],
     },
     {
         dayShort: "MON",
@@ -144,15 +154,6 @@ const koreanWeeklyCalendar = [
                 title: "Algebra 1",
                 type: "group" as const,
                 meta: "그룹 랩 · 6–8학년",
-            },
-            {
-                startHour: 20,
-                startMin: 0,
-                durationMin: 90,
-                time: "8:00 – 9:30 PM",
-                title: "Algebra 2",
-                type: "private" as const,
-                meta: "1:1 · 9학년 · Vandegrift HS",
             },
         ],
     },

@@ -15,8 +15,9 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prismmath.com"),
-  title: "PRISMMath Academy | PhD-Led Math Tutoring in Northwest Austin & Round Rock",
-  description: "Structured K–12 math enrichment, Algebra 1 CBE prep, AMC 8/10, and AP Calculus tutoring in Northwest Austin, Round Rock ISD, and Leander ISD.",
+  title: "PRISMMath Academy | Austin K-12, Competition & Digital SAT Math",
+  description:
+    "PhD-led K-12 math tutoring, small-group cohorts, Competition Math (AMC 8/10, MOEMS), and Digital SAT Math prep in Northwest Austin, Round Rock, and Cedar Park.",
   verification: {
     other: {
       "naver-site-verification": "690fd716001a3b08634ee7e931ce846aaa82d1eb",
@@ -26,36 +27,43 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": "PrismMath Academy",
+  "@type": ["EducationalOrganization", "LocalBusiness"],
+  "@id": "https://prismmath.com/#organization",
+  "name": "PRISMMath Academy",
+  "alternateName": ["PRISM Math", "PRISMath", "PRISMMath"],
+  "url": "https://prismmath.com",
+  "logo": "https://prismmath.com/icon.png",
+  "description":
+    "PhD-led math academy in Northwest Austin offering structured K-12 Math, Competition Math (AMC 8/10, MOEMS), Algebra 1 CBE prep, AP Calculus, and Digital SAT Math prep for Round Rock ISD and Leander ISD students.",
   "founder": {
     "@type": "Person",
     "name": "Dr. Young Ryu",
-    "honorificSuffix": "PhD"
+    "honorificSuffix": "PhD",
   },
   "areaServed": [
-    {
-      "@type": "City",
-      "name": "Austin",
-      "sameAs": "https://en.wikipedia.org/wiki/Austin,_Texas"
-    },
-    {
-      "@type": "City",
-      "name": "Cedar Park"
-    },
-    {
-      "@type": "Neighborhood",
-      "name": "Steiner Ranch"
-    },
-    {
-      "@type": "Neighborhood",
-      "name": "Avery Ranch"
-    }
+    "Austin, TX",
+    "Round Rock, TX",
+    "Cedar Park, TX",
+    "Leander, TX",
   ],
-  "url": "https://prismmath.com",
-  "telephone": "+1-555-555-5555",
-  "priceRange": "$$$",
-  "knowsAbout": ["Singapore Math", "Calculus", "Digital SAT", "Engineering Mathematics"]
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Austin",
+    "addressRegion": "TX",
+    "addressCountry": "US",
+  },
+  "priceRange": "$$",
+  "knowsAbout": [
+    "K-12 Math",
+    "Singapore Math",
+    "Algebra 1 CBE Prep",
+    "Competition Math",
+    "AMC 8",
+    "AMC 10",
+    "MOEMS",
+    "AP Calculus",
+    "Digital SAT Math",
+  ],
 };
 
 export default function RootLayout({
@@ -65,6 +73,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          id="local-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body
         suppressHydrationWarning
         className={`${inter.variable} ${playfair.variable} antialiased bg-white text-primary`}
@@ -85,11 +100,6 @@ export default function RootLayout({
               }
             `,
           }}
-        />
-        <Script
-          id="local-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
       </body>
