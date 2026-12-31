@@ -19,16 +19,45 @@ export default function Programs() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
                     >
-                        <h5 className="text-accent-text font-bold tracking-widest uppercase mb-6 text-sm">The University-Track Curriculum</h5>
+                        <h5 className="text-accent-text font-bold tracking-widest uppercase mb-6 text-sm">
+                            Austin, TX · University-Track Math Programs
+                        </h5>
                         <h1 className="text-4xl md:text-6xl font-serif font-bold text-primary leading-tight mb-8">
-                            A Principle-First Roadmap <br />
+                            A Principle-First Math Roadmap <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-accent">
-                                From 2nd Grade to University Calculus.
+                                For Austin, Round Rock &amp; Cedar Park.
                             </span>
                         </h1>
-                        <p className="text-xl text-gray-500 max-w-2xl mx-auto font-light">
-                            Designed by Dr. Young Ryu, PhD, for Northwest Austin, Round Rock ISD, and Leander ISD students—spanning foundational logic, Algebra 1 CBE Prep, AMC 8/10, and AP Calculus.
+                        <p className="text-xl text-gray-500 max-w-3xl mx-auto font-light leading-relaxed mb-8">
+                            Designed by Dr. Young Ryu, PhD, serving K–12 students across{" "}
+                            <strong className="font-semibold text-primary">
+                                Northwest Austin, Round Rock (RRISD), Cedar Park / Leander (LISD), and Austin ISD
+                            </strong>
+                            —from elementary problem solving and Algebra 1 CBE Prep to AP Calculus, Digital SAT Math, and national math competitions.
                         </p>
+                        <ul
+                            aria-label="Core PRISMMath Courses and Tracks"
+                            className="flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto"
+                        >
+                            {[
+                                "MOEMS",
+                                "Pre-Algebra",
+                                "Algebra 1",
+                                "Geometry",
+                                "Algebra 2",
+                                "Precalculus",
+                                "AP Calculus",
+                                "Digital SAT Math",
+                                "AMC 8",
+                            ].map((course) => (
+                                <li
+                                    key={course}
+                                    className="px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-primary"
+                                >
+                                    {course}
+                                </li>
+                            ))}
+                        </ul>
                     </motion.div>
                 </div>
             </section>
@@ -45,7 +74,7 @@ export default function Programs() {
                         </div>
                         <h2 className="text-3xl md:text-5xl font-serif font-bold text-primary mb-6">Competitive Logic, AMC 8 &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-accent">AMC 10/12 Prep</span></h2>
                         <p className="text-xl text-slate-600 max-w-3xl mx-auto font-medium">
-                            To ensure maximal readiness for Northwest Austin, Round Rock ISD, and Leander ISD competitors, PRISMMath has moved away from &apos;subject-based&apos; long-tail courses to a highly compact, <strong className="text-slate-900">18-week contest-based structure.</strong>
+                            To ensure maximal readiness for Northwest Austin, Round Rock (RRISD), Cedar Park / Leander (LISD), and Austin ISD competitors, PRISMMath has moved away from &apos;subject-based&apos; long-tail courses to a highly compact, <strong className="text-slate-900">18-week contest-based structure.</strong>
                         </p>
                     </div>
 
@@ -65,7 +94,7 @@ export default function Programs() {
                             <div className="w-12 h-1 bg-blue-500 rounded-full mb-4"></div>
                             
                             <p className="text-slate-600 mb-6 font-medium leading-relaxed">
-                                An elite program transitioning high-performing students to competitive problem-solving heuritsics. Master <strong className="text-blue-600">Structural Logic</strong> to decompose complex problems and build a foundation for future STEM success.
+                                An elite program transitioning high-performing students to competitive problem-solving heuristics. Master <strong className="text-blue-600">Structural Logic</strong> to decompose complex problems and build a foundation for future STEM success.
                             </p>
 
                             <div className="flex items-center gap-2 mb-6">
@@ -121,7 +150,7 @@ export default function Programs() {
                             <div className="w-12 h-1 bg-indigo-500 rounded-full mb-4"></div>
 
                             <p className="text-slate-600 mb-6 font-medium leading-relaxed">
-                                A "Portfolio Closer" for top 2.5% competitors aiming for the <strong className="text-slate-900">AIME</strong>. Focuses on <strong className="text-indigo-600">Computational Dominance</strong>—mastering advanced algebraic identities, recursive probability, and synthetic geometry for Tier-1 university distinction.
+                                A &ldquo;Portfolio Closer&rdquo; for top 2.5% competitors aiming for the <strong className="text-slate-900">AIME</strong>. Focuses on <strong className="text-indigo-600">Computational Dominance</strong>—mastering advanced algebraic identities, recursive probability, and synthetic geometry for Tier-1 university distinction.
                             </p>
 
                             <div className="flex items-center gap-2 mb-6">

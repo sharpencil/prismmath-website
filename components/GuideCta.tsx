@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Calendar, Download, GraduationCap, MessageSquareText } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, Compass, Download, GraduationCap, MessageSquareText } from 'lucide-react';
 
 interface GuideCtaProps {
     eyebrow?: string;
@@ -10,6 +10,10 @@ interface GuideCtaProps {
         text: string;
         href: string;
     };
+    trackLinks?: {
+        label: string;
+        href: string;
+    }[];
     showResourceLinks?: boolean;
     prominent?: boolean;
 }
@@ -27,6 +31,7 @@ export default function GuideCta({
     description = DEFAULT_DESCRIPTION,
     buttonText = DEFAULT_BUTTON_TEXT,
     secondaryButton,
+    trackLinks,
     showResourceLinks = false,
     prominent = false,
 }: GuideCtaProps) {
@@ -67,6 +72,35 @@ export default function GuideCta({
                             </Link>
                         )}
                     </div>
+
+                    {showResourceLinks && (
+                        <div className="pt-5 border-t border-white/15 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
+                            <Link
+                                href="/programs"
+                                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 border border-white/15 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition-colors"
+                            >
+                                <BookOpen className="w-4 h-4 text-[#63DDF4] shrink-0" />
+                                <span>Explore PRISMMath Programs / 커리큘럼 보기</span>
+                                <ArrowRight className="w-3.5 h-3.5 text-[#63DDF4] shrink-0" />
+                            </Link>
+                            <Link
+                                href="/korean"
+                                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 border border-white/15 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition-colors"
+                            >
+                                <GraduationCap className="w-4 h-4 text-[#63DDF4] shrink-0" />
+                                <span>어스틴 한인 학부모 안내 페이지</span>
+                                <ArrowRight className="w-3.5 h-3.5 text-[#63DDF4] shrink-0" />
+                            </Link>
+                            <Link
+                                href="/guide/lisd-rrisd-middle-school-math-track"
+                                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 border border-white/15 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition-colors"
+                            >
+                                <Compass className="w-4 h-4 text-[#63DDF4] shrink-0" />
+                                <span>RRISD &amp; LISD Middle School Math Tracks</span>
+                                <ArrowRight className="w-3.5 h-3.5 text-[#63DDF4] shrink-0" />
+                            </Link>
+                        </div>
+                    )}
                 </div>
             </aside>
         );
@@ -109,14 +143,51 @@ export default function GuideCta({
                 </div>
             </div>
 
+            {trackLinks && trackLinks.length > 0 && (
+                <div className="mt-6 pt-5 border-t border-slate-200/80 space-y-2.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        Related Tracks · 관련 프로그램 안내
+                    </div>
+                    <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                        {trackLinks.map((track, idx) => (
+                            <Link
+                                key={idx}
+                                href={track.href}
+                                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-primary text-xs sm:text-sm font-bold hover:border-blue-300 hover:text-accent-text transition-colors shadow-2xs group"
+                            >
+                                <BookOpen className="w-4 h-4 text-accent-text shrink-0" />
+                                <span>{track.label}</span>
+                                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            )}
+
             {showResourceLinks && (
                 <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                    <Link
+                        href="/programs"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-primary text-xs sm:text-sm font-bold hover:border-blue-300 hover:text-accent-text transition-colors shadow-2xs"
+                    >
+                        <BookOpen className="w-4 h-4 text-accent-text shrink-0" />
+                        <span>Explore PRISMMath Programs / 커리큘럼 보기</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
                     <Link
                         href="/korean"
                         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-primary text-xs sm:text-sm font-bold hover:border-blue-300 hover:text-accent-text transition-colors shadow-2xs"
                     >
                         <GraduationCap className="w-4 h-4 text-accent-text shrink-0" />
-                        <span>PRISMMath 한국어 학원 안내</span>
+                        <span>어스틴 한인 학부모 안내 페이지</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
+                    <Link
+                        href="/guide/lisd-rrisd-middle-school-math-track"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-primary text-xs sm:text-sm font-bold hover:border-blue-300 hover:text-accent-text transition-colors shadow-2xs"
+                    >
+                        <Compass className="w-4 h-4 text-accent-text shrink-0" />
+                        <span>RRISD &amp; LISD Middle School Math Tracks</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </Link>
                     <Link

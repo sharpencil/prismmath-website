@@ -121,12 +121,19 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
               .filter((item): item is NonNullable<typeof item> => Boolean(item))
         : guideArticles.filter((item) => item.slug !== article.slug).slice(0, 2);
 
+    const articleUrl = `https://prismmath.com/guide/${article.slug}`;
+    const articleTitle = article.seoTitle ?? article.title;
+    const articleDescription = article.seoDescription ?? article.summary;
+
     const articleJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: article.title,
-        description: article.summary,
+        headline: articleTitle,
+        description: articleDescription,
+        url: articleUrl,
+        image: 'https://prismmath.com/hero-prism-white.png',
         datePublished: article.publishedAt,
+        dateModified: article.publishedAt,
         inLanguage: 'ko-KR',
         author: {
             '@type': 'Person',
@@ -136,11 +143,20 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
             '@type': 'EducationalOrganization',
             name: 'PRISMMath Academy',
             url: 'https://prismmath.com',
+            logo: {
+                '@type': 'ImageObject',
+                url: 'https://prismmath.com/icon.png',
+            },
         },
-        mainEntityOfPage: `https://prismmath.com/guide/${article.slug}`,
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': articleUrl,
+        },
     };
 
-    const faqItems = article.sections.flatMap((section) => section.faqs ?? []);
+    const faqItems =
+        article.faqSchemaOverride ??
+        article.sections.flatMap((section) => section.faqs ?? []);
     const faqJsonLd =
         faqItems.length > 0
             ? {
@@ -162,12 +178,16 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
         <main lang="ko" className="min-h-screen relative overflow-hidden bg-white selection:bg-accent/30 selection:text-primary pt-24">
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c'),
+                }}
             />
             {faqJsonLd && (
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+                    }}
                 />
             )}
             <Navbar />
@@ -449,18 +469,41 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                                                 key={rIdx}
                                                                 className="odd:bg-white even:bg-slate-50/70"
                                                             >
-                                                                {row.map((cell, cIdx) => (
-                                                                    <td
-                                                                        key={cIdx}
-                                                                        className={`py-3.5 px-4 text-xs sm:text-sm leading-relaxed align-top border-r border-slate-100 last:border-r-0 break-keep ${
-                                                                            cIdx === 0
-                                                                                ? 'font-bold text-[#07223F] whitespace-nowrap'
-                                                                                : 'text-slate-700'
-                                                                        }`}
-                                                                    >
-                                                                        {renderInlineText(cell)}
-                                                                    </td>
-                                                                ))}
+                                                                {row.map((cell, cIdx) => {
+                                                                    const lines = cell.split('\n');
+                                                                    const isMultiline = lines.length > 1;
+                                                                    return (
+                                                                        <td
+                                                                            key={cIdx}
+                                                                            className={`py-3.5 px-4 text-xs sm:text-sm leading-relaxed align-top border-r border-slate-100 last:border-r-0 break-keep ${
+                                                                                cIdx === 0
+                                                                                    ? isMultiline
+                                                                                        ? 'font-bold text-[#07223F] min-w-[140px]'
+                                                                                        : 'font-bold text-[#07223F] whitespace-nowrap'
+                                                                                    : 'text-slate-700'
+                                                                            }`}
+                                                                        >
+                                                                            {isMultiline ? (
+                                                                                <div className="space-y-1.5">
+                                                                                    {lines.map((line, lIdx) => (
+                                                                                        <div
+                                                                                            key={lIdx}
+                                                                                            className={
+                                                                                                cIdx === 0 && lIdx > 0
+                                                                                                    ? 'text-xs font-medium text-slate-500'
+                                                                                                    : undefined
+                                                                                            }
+                                                                                        >
+                                                                                            {renderInlineText(line)}
+                                                                                        </div>
+                                                                                    ))}
+                                                                                </div>
+                                                                            ) : (
+                                                                                renderInlineText(cell)
+                                                                            )}
+                                                                        </td>
+                                                                    );
+                                                                })}
                                                             </tr>
                                                         ))}
                                                     </tbody>
@@ -480,6 +523,20 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                     </div>
                                 )}
 
+                                {/* Closing Body Paragraphs (rendered after bullets/tables) */}
+                                {section.closingBody && section.closingBody.length > 0 && (
+                                    <div className="space-y-4 pt-1">
+                                        {section.closingBody.map((paragraph, cpIdx) => (
+                                            <p
+                                                key={cpIdx}
+                                                className="text-base sm:text-[17px] text-slate-700 leading-[1.85] break-keep"
+                                            >
+                                                {renderInlineText(paragraph)}
+                                            </p>
+                                        ))}
+                                    </div>
+                                )}
+
                                 {/* Callout Box */}
                                 {section.callout && (
                                     <div className="my-6 rounded-xl bg-blue-50/70 border border-blue-100 border-l-4 border-l-accent-text p-5 sm:p-6">
@@ -492,6 +549,22 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                                         <p className="text-sm sm:text-[15px] text-slate-700 leading-[1.8] break-keep">
                                             {renderInlineText(section.callout.content)}
                                         </p>
+                                    </div>
+                                )}
+
+                                {/* Inline See-More Internal Link */}
+                                {section.seeMoreLink && (
+                                    <div className="pt-1">
+                                        <Link
+                                            href={section.seeMoreLink.href}
+                                            className="group inline-flex items-center gap-2 rounded-xl bg-sky-50/80 border border-sky-200/80 px-4 py-3 text-sm font-bold text-[#07223F] hover:border-[#63DDF4] hover:bg-sky-50 transition-all break-keep"
+                                        >
+                                            <span className="text-[#0284C7] shrink-0">→ 더 자세히 보기:</span>
+                                            <span className="underline decoration-[#63DDF4]/80 underline-offset-4 group-hover:text-[#0284C7] transition-colors">
+                                                {section.seeMoreLink.label}
+                                            </span>
+                                            <ArrowRight className="w-4 h-4 text-[#0284C7] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                                        </Link>
                                     </div>
                                 )}
 
@@ -514,6 +587,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                         description={article.cta?.description}
                         buttonText={article.cta?.buttonText}
                         secondaryButton={article.cta?.secondaryButton}
+                        trackLinks={article.cta?.trackLinks}
                         showResourceLinks={article.cta?.showResourceLinks}
                         prominent={article.cta?.prominent}
                     />

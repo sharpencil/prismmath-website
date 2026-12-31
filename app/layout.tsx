@@ -15,9 +15,9 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prismmath.com"),
-  title: "PRISMMath Academy | Austin K-12, Competition & Digital SAT Math",
+  title: "PRISMMath Academy | K–12, Digital SAT & Competition Math in Austin, TX",
   description:
-    "PhD-led K-12 math tutoring, small-group cohorts, Competition Math (AMC 8/10, MOEMS), and Digital SAT Math prep in Northwest Austin, Round Rock, and Cedar Park.",
+    "PRISMMath Academy offers structured K–12 math, Digital SAT Math prep, and AMC 8 / MOEMS competition coaching in Northwest Austin, Round Rock, and Cedar Park.",
   verification: {
     other: {
       "naver-site-verification": "690fd716001a3b08634ee7e931ce846aaa82d1eb",
@@ -30,11 +30,11 @@ const jsonLd = {
   "@type": ["EducationalOrganization", "LocalBusiness"],
   "@id": "https://prismmath.com/#organization",
   "name": "PRISMMath Academy",
-  "alternateName": ["PRISM Math", "PRISMath", "PRISMMath"],
+  "alternateName": ["PRISMMath", "Prism Math Academy"],
   "url": "https://prismmath.com",
   "logo": "https://prismmath.com/icon.png",
   "description":
-    "PhD-led math academy in Northwest Austin offering structured K-12 Math, Competition Math (AMC 8/10, MOEMS), Algebra 1 CBE prep, AP Calculus, and Digital SAT Math prep for Round Rock ISD and Leander ISD students.",
+    "K–12 mathematics education, Digital SAT Math preparation, and math competition coaching (AMC 8, MOEMS) in Austin, Texas.",
   "founder": {
     "@type": "Person",
     "name": "Dr. Young Ryu",
@@ -77,7 +77,9 @@ export default function RootLayout({
         <script
           id="local-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body
