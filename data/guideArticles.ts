@@ -71,6 +71,7 @@ export interface GuideCtaContent {
     title: string;
     description: string;
     buttonText?: string;
+    buttonHref?: string;
     secondaryButton?: {
         text: string;
         href: string;
@@ -94,6 +95,7 @@ export interface GuideArticle {
     introParagraphs?: string[];
     publishedAt: string;
     readTime: string;
+    customComponent?: 'math-terms-glossary';
     sections: GuideSection[];
     faqSchemaOverride?: GuideFaqItem[];
     cta?: GuideCtaContent;
@@ -279,7 +281,7 @@ export const guideArticles: GuideArticle[] = [
                 '라운드락 ISD · 리앤더 ISD 수학 트랙 배치부터 미국 Algebra 1 준비, 귀국 대비 진도 갭(Gap) 점검까지 한국어로 편하게 상담받으실 수 있습니다.',
             showResourceLinks: true,
         },
-        relatedSlugs: ['dsat-math-strategy', 'austin-math-tracks'],
+        relatedSlugs: ['korean-english-math-terms', 'dsat-math-strategy', 'austin-math-tracks'],
     },
     {
         slug: 'return-to-korea-math',
@@ -1388,6 +1390,39 @@ export const guideArticles: GuideArticle[] = [
             'austin-high-school-ap-calculus-gpa-strategy',
             'dsat-math-strategy',
         ],
+    },
+    {
+        slug: 'korean-english-math-terms',
+        category: '진도 비교',
+        tag: '한영 수학 사전',
+        title: '미국 수학 용어 완벽 정리: 한국 학생을 위한 필수 한영 수학 사전',
+        seoTitle: '미국 수학 용어 완벽 정리 (한영 사전): 초·중·고 필수 단어 | PRISMMath',
+        seoDescription:
+            '미국 학교 수학 수업과 시험에 꼭 나오는 필수 영어 수학 용어를 Pre-Algebra부터 Algebra, Geometry, AP Calculus까지 한국어 뜻과 예문으로 한눈에 정리했습니다.',
+        summary:
+            'Pre-Algebra, Algebra 1·2, Geometry, Precalculus, AP Calculus 및 서술형(Word Problems) 필수 영어 수학 용어 60개를 빠른 검색·필터와 함께 한영 사전으로 정리했습니다.',
+        introParagraphs: [
+            "미국 학교에 처음 전학 온 한국 학생들이 수학 시간에 가장 먼저 겪는 어려움은 수학 개념 자체가 아니라 **'영어 용어'**입니다. 한국에서는 이미 쉽게 풀던 문제도 *integer*, *inequality*, *congruence*, *slope-intercept form* 같은 단어를 몰라 문제 자체를 이해하지 못하는 경우가 많습니다.",
+            '이 가이드는 미국 중·고등학교 핵심 과정(Pre-Algebra, Algebra 1·2, Geometry, Precalculus, AP Calculus)에서 시험과 숙제에 가장 자주 등장하는 필수 용어를 분야별로 정리한 실전 사전입니다. 북마크해 두고 숙제할 때마다 바로 찾아보세요.',
+        ],
+        publishedAt: '2027-01-01',
+        readTime: '8분',
+        customComponent: 'math-terms-glossary',
+        sections: [],
+        cta: {
+            eyebrow: 'Bilingual Principle-First Math Coaching',
+            title: '미국 수학 적응과 체계적인 선행이 필요하신가요?',
+            description:
+                'PRISMMath Academy는 한국어와 영어의 개념 차이를 정확히 이해하는 이중언어 지도와 원리 중심 소그룹 수업으로 Pre-Algebra부터 AP Calculus, AMC, Digital SAT까지 탄탄하게 지도합니다.',
+            buttonText: '한국어 수업 안내 보기',
+            buttonHref: '/korean',
+            secondaryButton: {
+                text: '전체 프로그램 보기',
+                href: '/programs',
+            },
+            prominent: true,
+        },
+        relatedSlugs: ['korea-vs-us-math', 'dsat-math-strategy'],
     },
 ];
 

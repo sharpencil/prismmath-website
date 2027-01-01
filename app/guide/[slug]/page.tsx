@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import GuideCta from '@/components/GuideCta';
 import GuideMidCta from '@/components/GuideMidCta';
 import DiagnosticPdfBanner from '@/components/DiagnosticPdfBanner';
+import MathTermsGlossary from '@/components/MathTermsGlossary';
 import {
     guideArticles,
     getGuideArticleBySlug,
@@ -254,7 +255,13 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                         </div>
                     )}
 
+                    {/* Optional Custom Interactive Guide Body */}
+                    {article.customComponent === 'math-terms-glossary' && (
+                        <MathTermsGlossary />
+                    )}
+
                     {/* Article Body Sections */}
+                    {article.sections.length > 0 && (
                     <div className="space-y-12">
                         {article.sections.map((section, idx) => {
                             const isCalloutCard = section.variant === 'calloutCard';
@@ -579,6 +586,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                             );
                         })}
                     </div>
+                    )}
 
                     {/* Consultation CTA Box */}
                     <GuideCta
@@ -586,6 +594,7 @@ export default async function GuideArticlePage({ params }: GuideArticlePageProps
                         title={article.cta?.title}
                         description={article.cta?.description}
                         buttonText={article.cta?.buttonText}
+                        buttonHref={article.cta?.buttonHref}
                         secondaryButton={article.cta?.secondaryButton}
                         trackLinks={article.cta?.trackLinks}
                         showResourceLinks={article.cta?.showResourceLinks}

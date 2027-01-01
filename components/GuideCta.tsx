@@ -6,6 +6,7 @@ interface GuideCtaProps {
     title?: string;
     description?: string;
     buttonText?: string;
+    buttonHref?: string;
     secondaryButton?: {
         text: string;
         href: string;
@@ -30,6 +31,7 @@ export default function GuideCta({
     title = DEFAULT_TITLE,
     description = DEFAULT_DESCRIPTION,
     buttonText = DEFAULT_BUTTON_TEXT,
+    buttonHref = '/contact',
     secondaryButton,
     trackLinks,
     showResourceLinks = false,
@@ -55,7 +57,7 @@ export default function GuideCta({
 
                     <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
                         <Link
-                            href="/contact"
+                            href={buttonHref}
                             className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#63DDF4] text-[#07223F] text-sm sm:text-base font-bold hover:brightness-105 transition-all shadow-md group"
                         >
                             <span>{buttonText}</span>
@@ -124,7 +126,7 @@ export default function GuideCta({
 
                 <div className="shrink-0 flex flex-col gap-2.5">
                     <Link
-                        href="/contact"
+                        href={buttonHref}
                         className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full bg-primary text-white text-sm font-bold hover:bg-blue-700 transition-colors shadow-sm group"
                     >
                         <span>{buttonText}</span>
